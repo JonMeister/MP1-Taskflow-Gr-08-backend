@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../styles/dashboard.css">
 
-    <script defer src="../services/dashboard.js"></script>
+    <script type="module" src="../services/dashboard.js"></script>
 </head>
 <body>
 
@@ -31,7 +31,17 @@
                 </div>
 
                 <span id="user-name">Nombre usuario</span>
-                <div class="user-avatar" id="menu">A</div>
+                <div class="user-menu-container">
+                    <div class="user-avatar" id="menu">A</div>
+                    <div class="user-dropdown" id="user-dropdown">
+                        <div class="dropdown-item" id="settings-option">
+                            <span>⚙️</span> Configuración
+                        </div>
+                        <div class="dropdown-item" id="logout-option">
+                            <span>🚪</span> Cerrar Sesión
+                        </div>
+                    </div>
+                </div>
             </div>
         </header>
 

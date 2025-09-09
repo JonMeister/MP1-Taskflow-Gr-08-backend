@@ -1,19 +1,45 @@
 
+/**
+ * @fileoverview Registration service for user signup and form validation.
+ * @module services/register
+ * @requires services/utils
+ * @author Nova Five Web Development
+ * @version 1.0.0
+ * @description This module handles all registration-related functionality including:
+ * - Real-time form validation for all input fields
+ * - Password strength validation and confirmation matching
+ * - User registration API calls and error handling
+ * - Success feedback and navigation after registration
+ * - Accessible error messaging and form interaction
+ */
+
 import {validatePassword} from './utils'
 
 
 /**
- * @file register.js
- * @description Handles real-time validation and submission for the signup form.
+ * Displays or hides an error message below a form input field.
+ * 
+ * @function setError
+ * @param {HTMLElement} input - The input element to show the error for.
+ * @param {string} message - The error message to display. Empty string clears the error.
+ * @returns {void}
+ * 
+ * @description
+ * Creates or updates an error message element below the specified input field.
+ * The function:
+ * 1. Looks for an existing error message element with class 'error-message'
+ * 2. Creates a new error element if none exists
+ * 3. Updates the error text and visibility
+ * 4. Adds visual styling to indicate error state
+ * 
+ * @example
+ * const emailInput = document.getElementById('email');
+ * setError(emailInput, 'Please enter a valid email address');
+ * // Shows error message below the email input
+ * 
+ * setError(emailInput, '');
+ * // Clears the error message
  */
-
-
-/**
- * Show or hide error message below an input
- * @param {HTMLElement} input - Input element
- * @param {string} message - Error message
- */
-
 function setError(input, message) {
   let errorEl = input.parentElement.querySelector(".error-message");
 
@@ -180,7 +206,7 @@ function initRegisterForm() {
 
       // Redirect to login after 500ms
       setTimeout(() => {
-        window.location.href = "login.html";
+        window.location.href = "/login";
       }, 500);
     } catch (error) {
       console.error("Error:", error);
