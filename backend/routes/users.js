@@ -2,6 +2,7 @@ import express from 'express';
 const route = express.Router();
 import usersController from '../controllers/users.js';
 
+
 /**
  * User routes for CRUD operations and authentication.
  *

@@ -1,0 +1,84 @@
+<!-- src/views/dashboard.html --> 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Actividades</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../styles/dashboard.css">
+
+    <script defer src="../services/dashboard.js"></script>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header>
+            <div class="header-left">Mis Actividades</div>
+            <div class="header-right">
+
+                <div class="header-right-btns">
+                    <button class="dashboard-btn active" title="Vista de tablero">
+                        <span >&#9776;</span>
+                    </button>
+                    <button class="dashboard-btn" title="Vista de cuadrícula">
+                        <span class="grid-icon">
+                            <span>&#9632;</span><span>&#9632;</span><br>
+                            <span>&#9632;</span><span>&#9632;</span>
+                        </span>
+                    </button>
+                </div>
+
+                <span id="user-name">Nombre usuario</span>
+                <div class="user-avatar" id="menu">A</div>
+            </div>
+        </header>
+
+        <!-- Line -->
+        <div class="full-width-line"></div>
+
+        <!-- Main -->
+        <main>
+        <section class="summary">
+            <div class="summary-container">
+                <div class="summary-desc">Resumen de actividades</div>
+                <div style="font-size:0.9rem; color:#888; margin-bottom:12px;">Estado actual de tus tareas</div>
+                <div class="cards">
+                    <div class="card card-pending">
+                        <div class="card-count">0</div>
+                        <div class="card-title">Tareas Pendientes</div>
+                        <div class="card-desc">Por completar</div>
+                    </div>
+                    <div class="card card-progress">
+                        <div class="card-count">0</div>
+                        <div class="card-title">Tareas en progreso</div>
+                        <div class="card-desc">En desarrollo</div>
+                    </div>
+                    <div class="card card-completed">
+                        <div class="card-count">0</div>
+                        <div class="card-title">Tareas completadas</div>
+                        <div class="card-desc">Finalizadas</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="main-content">
+            <h2>Ingresa tu primera tarea</h2>
+            <p>Agrega tu primera tarea para comenzar a organizarte</p>
+            <button class="add-task-btn" title="Agregar tarea">+</button>
+        </section>
+        </main>
+    
+    </div>
+    
+    <!-- Floating button -->    
+    <button class="floating-btn" title="Agregar tarea">+</button>
+
+    <!-- Greeting message -->
+    <div class="header-right">
+        <div id="greeting-message" class="greeting-message"></div>
+    </div>
+
+</body>
+</html>

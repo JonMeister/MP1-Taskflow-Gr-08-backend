@@ -19,6 +19,7 @@ class TasksDAO {
     return await Task.findById(id).lean();
   }
 
+
   // UPDATE: Edit an existing task
   async update(id, data) {
     return await Task.findByIdAndUpdate(id, data, {
@@ -26,7 +27,6 @@ class TasksDAO {
       runValidators: true, 
     });
   }
-
 }
 
 export default new TasksDAO();

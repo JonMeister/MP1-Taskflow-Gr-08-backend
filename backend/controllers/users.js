@@ -1,5 +1,7 @@
 import usersDAO from '../dao/usersDao.js';
+
 import { generateToken } from '../helpers/autentication.js';
+
 
 
 /**
@@ -68,6 +70,7 @@ class usersController {
             res.status(500).send(e);
         }
     }
+
 
     /**
      * Authenticates a user with email and password.
