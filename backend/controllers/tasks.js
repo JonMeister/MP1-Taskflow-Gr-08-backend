@@ -30,6 +30,19 @@ class tasksController {
             res.status(500).send(e);
         }
     }
+
+
+    // PUT
+    async update(req, res) {
+        try {
+            const { id } = req.params;
+            const updateTasks = await tasksDAO.update(id, req.body);
+            res.status(200).json(updateTasks);
+        } catch (e) {
+            res.status(500).json({ error: e.message });
+        }
+    }
+
 }
 
 export default new tasksController();

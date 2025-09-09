@@ -7,5 +7,6 @@ import usersController from '../controllers/users.js';
 route.post('/', usersController.create );
 route.get('/', usersController.getAll );
 route.get('/:id', usersController.getOne );
+route.put('/:id', usersController.update );
 
 export default route;

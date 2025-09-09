@@ -34,11 +34,16 @@ class UsersDAO {
  }
 
  //READ: only one user
-
 async getOne(id) {
   return await User.findById(id);
 }
 
+//UPDATE: edit an existing user's data
+async update(id, data) {
+  return await User.findByIdAndUpdate(id, data, { new: true });
 }
+}
+
+
 
 export default new UsersDAO();

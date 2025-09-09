@@ -8,6 +8,7 @@ import tasksController from '../controllers/tasks.js';
 route.post('/', tasksController.create )
 route.get('/:id', tasksController.getOne)
 route.get('/', tasksController.getAll)
+route.put('/:id', tasksController.update)
 
 
 export default route;
