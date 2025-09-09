@@ -1,25 +1,44 @@
-/**
- * @file register.js
- * @description Handles real-time validation and submission for the signup form.
- */
 
 /**
- * Validate password with rules:
- * - Minimum 8 characters
- * - At least one uppercase, one lowercase, one digit, one special character
- * @param {string} password - User password
- * @returns {boolean} True if valid, false otherwise
+ * @fileoverview Registration service for user signup and form validation.
+ * @module services/register
+ * @requires services/utils
+ * @author Nova Five Web Development
+ * @version 1.0.0
+ * @description This module handles all registration-related functionality including:
+ * - Real-time form validation for all input fields
+ * - Password strength validation and confirmation matching
+ * - User registration API calls and error handling
+ * - Success feedback and navigation after registration
+ * - Accessible error messaging and form interaction
  */
-function validatePassword(password) {
-  const regex =
-    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
-  return regex.test(password);
-}
+
+import {validatePassword} from './utils'
+
 
 /**
- * Show or hide error message below an input
- * @param {HTMLElement} input - Input element
- * @param {string} message - Error message
+ * Displays or hides an error message below a form input field.
+ * 
+ * @function setError
+ * @param {HTMLElement} input - The input element to show the error for.
+ * @param {string} message - The error message to display. Empty string clears the error.
+ * @returns {void}
+ * 
+ * @description
+ * Creates or updates an error message element below the specified input field.
+ * The function:
+ * 1. Looks for an existing error message element with class 'error-message'
+ * 2. Creates a new error element if none exists
+ * 3. Updates the error text and visibility
+ * 4. Adds visual styling to indicate error state
+ * 
+ * @example
+ * const emailInput = document.getElementById('email');
+ * setError(emailInput, 'Please enter a valid email address');
+ * // Shows error message below the email input
+ * 
+ * setError(emailInput, '');
+ * // Clears the error message
  */
 function setError(input, message) {
   let errorEl = input.parentElement.querySelector(".error-message");
@@ -149,6 +168,7 @@ function initRegisterForm() {
     submitButton.innerHTML = `<span class="spinner"></span> Processing...`;
 
     try {
+
       // Build request payload (matching backend schema)
       const payload = {
         name: form.nombres.value.trim(),
@@ -170,7 +190,8 @@ function initRegisterForm() {
       });
 
       if (!response.ok) {
-        throw new Error("Registration failed");
+
+        throw new Error("Fallo en el registro");
       }
 
       await response.json();
@@ -180,11 +201,12 @@ function initRegisterForm() {
       submitButton.disabled = false;
 
       // Show success toast
-      showToast("Account created successfully!");
+
+      showToast("Cuenta creada con exito!");
 
       // Redirect to login after 500ms
       setTimeout(() => {
-        window.location.href = "../../index.html";
+        window.location.href = "/login";
       }, 500);
     } catch (error) {
       console.error("Error:", error);
@@ -198,7 +220,6 @@ function initRegisterForm() {
     }
   });
 }
-
 
 // Initialize
 document.addEventListener("DOMContentLoaded", initRegisterForm);

@@ -6,8 +6,32 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
+        login: 'src/views/login.html',
         register: 'src/views/register.html'
       }
     }
   },
+  // Plugin to handle custom routing
+  plugins: [
+    {
+      name: 'custom-routes',
+      configureServer(server) {
+        // Redirect /login to login page
+        server.middlewares.use('/login', (req, res, next) => {
+          if (req.method === 'GET') {
+            req.url = '/src/views/login.html'
+          }
+          next()
+        })
+        
+        // Redirect /register to register page  
+        server.middlewares.use('/register', (req, res, next) => {
+          if (req.method === 'GET') {
+            req.url = '/src/views/register.html'
+          }
+          next()
+        })
+      }
+    }
+  ]
 })
