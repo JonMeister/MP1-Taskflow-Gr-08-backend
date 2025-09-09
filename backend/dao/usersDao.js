@@ -29,15 +29,29 @@ class UsersDAO {
   }
 
 // READ: all the documents in the collection
- async getAll() {
-  return await User.find();
- }
+  async getAll() {
+    return await User.find();
+  }
 
  //READ: only one user
 
-async getOne(id) {
-  return await User.findById(id);
-}
+  async getOne(id) {
+    return await User.findById(id);
+  }
+
+  /**
+   * Finds a user for login by email and password.
+   *
+   * @async
+   * @function findForLogin
+   * @memberof UsersDAO
+   * @param {string} email - The user's email.
+   * @param {string} password - The user's plain text or hashed password, depending on implementation.
+   * @returns {Promise<Object|null>} The user document if credentials match, otherwise `null`.
+   */
+  async findForLogin(email, password) {
+    return await User.findOne({ email, password });
+  }
 
 }
 

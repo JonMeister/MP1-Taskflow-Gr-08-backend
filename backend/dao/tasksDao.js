@@ -3,7 +3,25 @@
 import Task from '../schemas/tasksModels.js';
 
 class TasksDAO {
-  // CREATE: Create a new task
+  
+  /**
+   * Creates a new task.
+   *
+   * @async
+   * @function create
+   * @memberof TasksDAO
+   * @param {Object} data - Task data to be stored in the database.
+   * @param {string} data.titulo - Task title (required).
+   * @param {string} [data.descripcion] - Optional description of the task.
+   * @param {string[]} [data.etiquetas] - Optional list of tags associated with the task.
+   * @param {Date} [data.fechaLimite] - Optional due date for the task.
+   * @param {Date} [data.recordatorio] - Optional reminder date, must be before or equal to `fechaLimite`.
+   * @param {"Alta"|"Media"|"Baja"} [data.prioridad="Media"] - Task priority (default is "Media").
+   * @param {"Por hacer"|"Pendiente"|"Hecho"} [data.estado="Por hacer"] - Task status (default is "Por hacer").
+   * @param {string} data.userId - ID of the user who owns the task (required, must reference `User`).
+   * @param {number} [data.taskNumber] - Optional unique task number, used for ordering.
+   * @returns {Promise<Object>} The newly created task document.
+   */
   async create(data) {
     const newTask = new Task(data);
     return await newTask.save();
