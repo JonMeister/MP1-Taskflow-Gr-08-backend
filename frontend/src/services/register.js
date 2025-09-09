@@ -1,4 +1,6 @@
+
 import {validatePassword} from './utils'
+
 
 /**
  * @file register.js
@@ -140,23 +142,29 @@ function initRegisterForm() {
     submitButton.innerHTML = `<span class="spinner"></span> Processing...`;
 
     try {
-      // Build request payload
+
+      // Build request payload (matching backend schema)
       const payload = {
-        firstName: form.nombres.value.trim(),
-        lastName: form.apellidos.value.trim(),
+        name: form.nombres.value.trim(),
+        surname: form.apellidos.value.trim(),
         age: parseInt(form.edad.value.trim(), 10),
         email: form.email.value.trim(),
         password: form.password.value,
       };
 
-      // Send POST request to backend
-      const response = await fetch("https://API", {
+      // API endpoint - works for both dev and production
+      const API_BASE = import.meta.env.VITE_API_URL || 
+                       (window.location.hostname === 'localhost' ? 'http://localhost:8080' : '');
+      
+      // Send POST request to backend users endpoint
+      const response = await fetch(`${API_BASE}/users`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
 
       if (!response.ok) {
+
         throw new Error("Fallo en el registro");
       }
 
@@ -167,6 +175,7 @@ function initRegisterForm() {
       submitButton.disabled = false;
 
       // Show success toast
+
       showToast("Cuenta creada con exito!");
 
       // Redirect to login after 500ms
