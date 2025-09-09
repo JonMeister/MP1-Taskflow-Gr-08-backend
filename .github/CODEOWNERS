@@ -4,8 +4,8 @@
 /*      @jonmeister     @ruizisabella
 
 # Frontend (Vite, componentes, etc.)
-/frontend/* 
+#/frontend/* 
 
 # Backend (Express, controladores, modelos de MongoDB, etc.)
-/backend/* 
+#/backend/* 
 
