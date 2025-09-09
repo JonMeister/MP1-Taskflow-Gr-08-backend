@@ -43,15 +43,57 @@ function showGreetingMessage(username) {
 }
 
 /**
- * Navigate to settings page
+ * Setup user dropdown menu
  * @returns {void}
  */
-function navigateToSettings() {
+function setupUserMenu() {
   const menu = document.getElementById("menu");
-  if (!menu) return;
-  menu.addEventListener("click", () => {
-    window.location.href = "settings.html";
+  const dropdown = document.getElementById("user-dropdown");
+  const settingsOption = document.getElementById("settings-option");
+  const logoutOption = document.getElementById("logout-option");
+
+  if (!menu || !dropdown) return;
+
+  // Toggle dropdown on avatar click
+  menu.addEventListener("click", (e) => {
+    e.stopPropagation();
+    dropdown.classList.toggle("show");
   });
+
+  // Close dropdown when clicking outside
+  document.addEventListener("click", () => {
+    dropdown.classList.remove("show");
+  });
+
+  // Prevent dropdown from closing when clicking inside it
+  dropdown.addEventListener("click", (e) => {
+    e.stopPropagation();
+  });
+
+  // Settings navigation
+  if (settingsOption) {
+    settingsOption.addEventListener("click", () => {
+      window.location.href = "settings.html";
+    });
+  }
+
+  // Logout functionality
+  if (logoutOption) {
+    logoutOption.addEventListener("click", logout);
+  }
+}
+
+/**
+ * Logout user - clear token and redirect to login
+ * @returns {void}
+ */
+function logout() {
+  // Clear authentication data
+  localStorage.removeItem("authToken");
+  sessionStorage.removeItem("userName");
+  
+  // Redirect to login
+  window.location.href = "/login";
 }
 
 /**
@@ -85,10 +127,9 @@ function loadUserData() {
  */
 function initDashboard() {
   requireAuth();
-  navigateToSettings();
+  setupUserMenu();
   loadUserData();
   setupDashboardButtons();
-  setupNewTaskNavigation();
 }
 
 // Run init after DOM is ready

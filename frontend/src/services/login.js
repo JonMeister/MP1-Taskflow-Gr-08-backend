@@ -24,12 +24,37 @@ function saveToken(token) {
 }
 
 /**
- * Check if user is already logged in
+ * Check if user is already logged in with valid token
  */
-function checkSession() {
+async function checkSession() {
   const token = getToken();
-  if (token) {
-    window.location.href = "/dashboard";
+  if (!token) return; // No token, stay on login page
+  
+  try {
+    // API endpoint - works for both dev and production
+    const API_BASE = import.meta.env.VITE_API_URL || 
+                     (window.location.hostname === 'localhost' ? 'http://localhost:8080' : '');
+    
+    // Verify token with backend
+    const response = await fetch(`${API_BASE}/users/verify-token`, {
+      method: 'GET',
+      headers: { 
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      }
+    });
+
+    if (response.ok) {
+      // Token is valid, redirect to dashboard
+      window.location.href = "/src/views/dashboard.html";
+    } else {
+      // Token is invalid, remove it and stay on login
+      localStorage.removeItem("authToken");
+    }
+  } catch (error) {
+    // Network error or invalid token, remove it
+    console.warn('Token validation failed:', error);
+    localStorage.removeItem("authToken");
   }
 }
 
@@ -79,7 +104,11 @@ function initLoginForm() {
     submitButton.innerHTML = `<span class="spinner"></span> Procesando...`;
 
     try {
-      const response = await fetch("https://API", {
+      // API endpoint - works for both dev and production
+      const API_BASE = import.meta.env.VITE_API_URL || 
+                       (window.location.hostname === 'localhost' ? 'http://localhost:8080' : '');
+      
+      const response = await fetch(`${API_BASE}/users/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password })
@@ -97,7 +126,7 @@ function initLoginForm() {
       // Redirect to dashboard
       submitButton.innerHTML = "Iniciar sesión";
       setTimeout(() => {
-        window.location.href = "dashboard.html";
+        window.location.href = "/src/views/dashboard.html";
         // Optional: show greeting in dashboard with user's name
         sessionStorage.setItem("userName", data.name || "");
       }, 500);
