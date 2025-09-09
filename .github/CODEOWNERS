@@ -1,7 +1,7 @@
 # --- CODEOWNERS ---
 
 # Archivos raíz (README, .gitignore, etc.)
-/*           @ruizisabella
+/*      @jonmeister     @ruizisabella
 
 # Frontend (Vite, componentes, etc.)
 /frontend/* 
