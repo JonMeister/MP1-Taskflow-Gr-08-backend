@@ -1,4 +1,5 @@
 import usersDAO from '../dao/usersDao.js';
+import { generateToken } from '../helpers/autentication.js';
 
 
 /**
@@ -66,6 +67,29 @@ class usersController {
         } catch (e) {
             res.status(500).send(e);
         }
+    }
+
+    /**
+     * Authenticates a user with email and password.
+     *
+     * @async
+     * @function login
+     * @memberof usersController
+     * @param {import('express').Request} req - Express request object containing `email` and `password` in `req.body`.
+     * @param {import('express').Response} res - Express response object used to send the result.
+     * @returns {Promise<void>} Responds with a JWT token if authentication is successful, or an error message otherwise.
+     */
+    async login(req, res) {
+        const { email, password } = req.body;
+        const userExists = await usersDAO.findForLogin(email, password);
+
+        if (!userExists) {
+            return res.status(401).json({ message: "Credenciales inválidas" });
+        }
+
+        const token = generateToken(userExists);
+
+        res.status(200).json({ message: "Usuario autenticado", token });
     }
 
     //PUT
