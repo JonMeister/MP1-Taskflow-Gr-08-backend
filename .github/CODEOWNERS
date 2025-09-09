@@ -4,10 +4,7 @@
 /*          @jonmeister @ruizisabella
 
 # Frontend (Vite, componentes, etc.)
-/frontend/* @frontend-dev
+#/frontend/* @frontend-dev
 
 # Backend (Express, controladores, modelos de MongoDB, etc.)
-/backend/*  @backend-dev
-
-# Tests (si tienes carpeta de pruebas)
-/tests/*    @qa-tester
+#/backend/*  @backend-dev
