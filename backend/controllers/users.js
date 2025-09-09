@@ -1,24 +1,65 @@
-import usersDAO from '../dao/usersDao.js';
+/**
+ * @fileoverview User controller for handling authentication and CRUD operations.
+ * @module controllers/users
+ * @requires dao/usersDao
+ * @requires helpers/autentication
+ * @author Nova Five Web Development
+ * @version 1.0.0
+ */
 
+import usersDAO from '../dao/usersDao.js';
 import { generateToken } from '../helpers/autentication.js';
 
-
-
 /**
- * Controller for handling user-related operations.
- * Provides endpoints for creating users, authentication, and password recovery.
+ * Controller class for handling user-related HTTP operations.
+ * 
+ * This controller provides endpoints for user registration, authentication,
+ * profile management, and other user-related functionality. It acts as an
+ * intermediary between the HTTP routes and the data access layer.
+ * 
+ * @class usersController
+ * @description Handles all user-related HTTP requests including:
+ * - User registration and authentication
+ * - User profile retrieval and updates
+ * - JWT token generation and validation
+ * - Password management and recovery
  */
 class usersController {
 
     /**
-     * Creates a new user.
+     * Creates a new user account.
+     * 
+     * Validates and creates a new user with the provided information.
+     * The user data should include name, surname, age, email, and password.
+     * Returns the created user object without the password field.
      *
      * @async
      * @function create
      * @memberof usersController
-     * @param {import('express').Request} req - Express request object containing user data in `req.body`.
-     * @param {import('express').Response} res - Express response object used to send the result.
-     * @returns {Promise<void>} Responds with the created user in JSON format or an error message.
+     * @param {import('express').Request} req - Express request object.
+     * @param {Object} req.body - Request body containing user data.
+     * @param {string} req.body.name - User's first name (required, min 2 chars).
+     * @param {string} req.body.surname - User's last name (required, min 2 chars).
+     * @param {number} req.body.age - User's age (required, min 13).
+     * @param {string} req.body.email - User's email address (required, unique).
+     * @param {string} req.body.password - User's password (required, min 6 chars).
+     * @param {import('express').Response} res - Express response object.
+     * @returns {Promise<void>} HTTP response with created user data.
+     * 
+     * @description
+     * - Validates all required fields according to schema constraints
+     * - Checks for email uniqueness in the database
+     * - Hashes the password before storage (handled by DAO layer)
+     * - Returns 201 status with user object on success
+     * - Returns 500 status with error details on failure
+     * 
+     * @example
+     * // POST /users
+     * // Body: { name: "John", surname: "Doe", age: 25, email: "john@example.com", password: "securepass123" }
+     * // Response: { _id: "...", name: "John", surname: "Doe", age: 25, email: "john@example.com" }
+     * 
+     * @throws {500} When validation fails or database operation fails
+     * @throws {400} When required fields are missing or invalid
      */  
     async create(req, res) {
         try{

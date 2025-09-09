@@ -1,14 +1,38 @@
-import {validateEmail, getToken} from './utils'
-
 /**
- * @file login.js
- * @description Handles login validation, API request, JWT storage, and session persistence.
+ * @fileoverview Login service for user authentication and session management.
+ * @module services/login
+ * @requires services/utils
+ * @author Nova Five Web Development
+ * @version 1.0.0
+ * @description This module handles all login-related functionality including:
+ * - User authentication and login form validation
+ * - JWT token management and storage
+ * - Session persistence and validation
+ * - Error handling and user feedback
+ * - Automatic redirection for authenticated users
  */
 
+import {validateEmail, getToken} from './utils'
+
 
 /**
- * Show error message in aria-live region
- * @param {string} message
+ * Displays an error message to the user in an accessible way.
+ * 
+ * @function showError
+ * @param {string} message - The error message to display to the user.
+ * @returns {void}
+ * 
+ * @description
+ * Shows error messages in an aria-live region for screen reader accessibility.
+ * The error is displayed in the element with ID 'errorRegion'. If no message
+ * is provided, clears the error display.
+ * 
+ * @example
+ * showError('Invalid email or password');
+ * // Displays the error message to the user
+ * 
+ * showError('');
+ * // Clears the error message
  */
 function showError(message) {
   const errorRegion = document.getElementById("errorRegion");
@@ -16,15 +40,50 @@ function showError(message) {
 }
 
 /**
- * Save JWT securely
- * @param {string} token 
+ * Securely saves the JWT authentication token to localStorage.
+ * 
+ * @function saveToken
+ * @param {string} token - The JWT token to save.
+ * @returns {void}
+ * 
+ * @description
+ * Stores the authentication token in the browser's localStorage with the key
+ * 'authToken'. This token will persist across browser sessions until explicitly
+ * removed or the user clears their browser data.
+ * 
+ * @example
+ * const jwtToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...';
+ * saveToken(jwtToken);
+ * // Token is now stored in localStorage
  */
 function saveToken(token) {
   localStorage.setItem("authToken", token);
 }
 
 /**
- * Check if user is already logged in with valid token
+ * Checks if the user has a valid authentication session.
+ * 
+ * @async
+ * @function checkSession
+ * @returns {Promise<void>} Redirects to dashboard if valid session, stays on login otherwise.
+ * 
+ * @description
+ * Verifies the user's authentication status by:
+ * 1. Checking for an existing token in localStorage
+ * 2. If token exists, validating it with the backend API
+ * 3. On valid token: redirects to dashboard
+ * 4. On invalid/expired token: removes token and stays on login page
+ * 5. On network error: removes token and logs warning
+ * 
+ * This function uses environment-agnostic API URLs that work in both
+ * development and production environments.
+ * 
+ * @example
+ * // Called during login page initialization
+ * await checkSession();
+ * // User is either redirected to dashboard or stays on login
+ * 
+ * @throws {Error} Network errors are caught and handled gracefully
  */
 async function checkSession() {
   const token = getToken();
