@@ -1,26 +1,17 @@
+import {validatePassword} from './utils'
+
 /**
  * @file register.js
  * @description Handles real-time validation and submission for the signup form.
  */
 
-/**
- * Validate password with rules:
- * - Minimum 8 characters
- * - At least one uppercase, one lowercase, one digit, one special character
- * @param {string} password - User password
- * @returns {boolean} True if valid, false otherwise
- */
-function validatePassword(password) {
-  const regex =
-    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
-  return regex.test(password);
-}
 
 /**
  * Show or hide error message below an input
  * @param {HTMLElement} input - Input element
  * @param {string} message - Error message
  */
+
 function setError(input, message) {
   let errorEl = input.parentElement.querySelector(".error-message");
 
@@ -166,7 +157,7 @@ function initRegisterForm() {
       });
 
       if (!response.ok) {
-        throw new Error("Registration failed");
+        throw new Error("Fallo en el registro");
       }
 
       await response.json();
@@ -176,11 +167,11 @@ function initRegisterForm() {
       submitButton.disabled = false;
 
       // Show success toast
-      showToast("Account created successfully!");
+      showToast("Cuenta creada con exito!");
 
       // Redirect to login after 500ms
       setTimeout(() => {
-        window.location.href = "../../index.html";
+        window.location.href = "login.html";
       }, 500);
     } catch (error) {
       console.error("Error:", error);
