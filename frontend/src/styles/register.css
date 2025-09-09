@@ -103,7 +103,7 @@ body {
     color: #666;
     text-align: center;
     justify-content: center;
-    gap:6px
+    gap:6px;
 }   
 
 .login-link a {
