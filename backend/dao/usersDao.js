@@ -38,6 +38,20 @@ async getOne(id) {
   return await User.findById(id);
 }
 
+/**
+   * Finds a user for login by email and password.
+   *
+   * @async
+   * @function findForLogin
+   * @memberof UsersDAO
+   * @param {string} email - The user's email.
+   * @param {string} password - The user's plain text or hashed password, depending on implementation.
+   * @returns {Promise<Object|null>} The user document if credentials match, otherwise `null`.
+   */
+async findForLogin(email, password) {
+  return await User.findOne({ email, password });
+}
+
 //UPDATE: edit an existing user's data
 async update(id, data) {
   return await User.findByIdAndUpdate(id, data, { new: true });
