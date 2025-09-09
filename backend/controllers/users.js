@@ -8,7 +8,11 @@
  */
 
 import usersDAO from '../dao/usersDao.js';
+import crypto from "crypto";
+import bcrypt from "bcrypt";
+import { sendRecoveryEmail } from '../helpers/emailRecovery.js';
 import { generateToken } from '../helpers/autentication.js';
+
 
 /**
  * Controller class for handling user-related HTTP operations.
@@ -134,6 +138,67 @@ class usersController {
         const token = generateToken(userExists);
 
         res.status(200).json({ message: "Usuario autenticado", token });
+    }
+
+    /**
+     * Initiates the password recovery process.
+     * If the email exists, a recovery link with a secure token is sent to the user.
+     *
+     * @async
+     * @function forgotPassword
+     * @memberof usersController
+     * @param {import('express').Request} req - Express request object containing `email` in `req.body`.
+     * @param {import('express').Response} res - Express response object used to send the result.
+     * @returns {Promise<void>} Responds with a confirmation message regardless of whether the email exists.
+     */
+    async forgotPassword(req, res) {
+        const { email } = req.body;
+        const user = await usersDAO.findByEmail(email);
+        if (!user) return res.status(200).json({ message: "Si el correo existe, se enviará un enlace" });
+
+        const resetToken = crypto.randomBytes(32).toString("hex");
+        user.resetPasswordToken = resetToken;
+        user.resetPasswordExpires = Date.now() + 60 * 60 * 1000; // 1 hora
+        await user.save();
+
+        const resetLink = `${process.env.FRONTEND_URL}/reset?token=${resetToken}`;
+        await sendRecoveryEmail(email, resetLink);
+
+        res.status(200).json({ message: "Si el correo existe, se enviará un enlace" });
+    }
+
+    /**
+     * Resets the user's password using a valid token.
+     *
+     * @async
+     * @function resetPassword
+     * @memberof usersController
+     * @param {import('express').Request} req - Express request object containing `token`, `newPassword`, and `confirmPassword` in `req.body`.
+     * @param {import('express').Response} res - Express response object used to send the result.
+     * @returns {Promise<void>} Responds with a success message if the password is updated, or an error message if validation fails.
+     */
+    async resetPassword(req, res) {
+        const { token, newPassword, confirmPassword } = req.body;
+
+        const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+        if (!passwordRegex.test(newPassword)) {
+            return res.status(400).json({ message: "La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula y un número." });
+        }
+        if (newPassword !== confirmPassword) {
+            return res.status(400).json({ message: "Las contraseñas no coinciden." });
+        }
+
+        const user = await usersDAO.findByResetToken(token);
+        if (!user || user.resetPasswordExpires < Date.now()) {
+            return res.status(400).json({ message: "Enlace inválido o caducado" });
+        }
+
+        user.password = await bcrypt.hash(newPassword, 10);
+        user.resetPasswordToken = null;
+        user.resetPasswordExpires = null;
+        await user.save();
+
+        res.status(200).json({ message: "Contraseña actualizada" });
     }
 
     //PUT

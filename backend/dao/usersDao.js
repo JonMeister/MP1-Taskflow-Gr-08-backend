@@ -140,6 +140,32 @@ class UsersDAO {
   }
 
   /**
+   * Finds a user by their password reset token.
+   *
+   * @async
+   * @function findByResetToken
+   * @memberof UsersDAO
+   * @param {string} token - The reset password token.
+   * @returns {Promise<Object|null>} The user document if found, otherwise `null`.
+   */
+  async findByResetToken(token) {
+      return await User.findOne({ resetPasswordToken: token });
+  }
+
+  /**
+   * Finds a user by email.
+   *
+   * @async
+   * @function findByEmail
+   * @memberof UsersDAO
+   * @param {string} email - The email to search for.
+   * @returns {Promise<Object|null>} The user document if found, otherwise `null`.
+   */
+  async findByEmail(email) {
+    return await User.findOne({ email});
+  }
+
+  /**
    * Updates an existing user's data by ID.
    * 
    * @async

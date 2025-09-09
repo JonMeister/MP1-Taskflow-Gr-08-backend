@@ -1,5 +1,20 @@
 import mongoose from "mongoose";
 
+/**
+ * Mongoose schema for a Task.
+ *
+ * @typedef {Object} Task
+ * @property {string} titulo - Title of the task (required).
+ * @property {string} [descripcion] - Optional description of the task.
+ * @property {string[]} [etiquetas] - Tags associated with the task.
+ * @property {Date} [fechaLimite] - Deadline for the task.
+ * @property {Date} [recordatorio] - Reminder date. Must be before or equal to `fechaLimite`.
+ * @property {"Alta"|"Media"|"Baja"} [prioridad="Media"] - Priority level of the task.
+ * @property {"Por hacer"|"Pendiente"|"Hecho"} [estado="Por hacer"] - Status of the task.
+ * @property {mongoose.Types.ObjectId} userId - Reference to the associated User (required).
+ * @property {number} taskNumber - Auto-incremented unique task number.
+ */
+
 const taskSchema = new mongoose.Schema({
   titulo: { type: String, required: true },
   descripcion: { type: String },
