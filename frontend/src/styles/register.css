@@ -5,22 +5,6 @@ body {
     box-sizing: border-box;
 }
 
-/* Main container form */
-.register-container {
-    background: #ffffff;
-    border-radius: 15px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-    padding: 25px;
-    width: 100%;
-    max-width: 550px;
-    text-align: center;
-    margin: 0 auto;  
-}
-
-.register-container {
-    transform: scale(0.75);   /* 75% original size  */
-}
-
 .register-title {
     color: #333;
     font-size: 25px;
@@ -32,34 +16,6 @@ body {
     color: #666;
     font-size: 18px;
     margin-bottom: 12px;
-}
-
-/* styles field form */
-.form-group {
-    margin-bottom: 10px;
-    text-align: left;
-}
-
-.form-input {
-    width: 100%;
-    padding: 14px 16px;
-    border: 2px solid #e1e5e9;
-    border-radius: 8px;
-    font-size: 16px;
-    transition: all 0.3s ease;
-    background-color: #fafbfc;
-}
-
-.form-input:focus {
-    outline: none;
-    border-color: #00bcd4;
-    background-color: #ffffff;
-    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.1);
-}
-
-.form-input::placeholder {
-    color: #999;
-    font-size: 14px;
 }
 
 /* Note password */
@@ -95,48 +51,6 @@ body {
     transform: translateY(0);
 }
 
-/* Links */
-.login-link {
-    display: flex;
-    margin-top: 20px;
-    font-size: 17px;
-    color: #666;
-    text-align: center;
-    justify-content: center;
-    gap:6px
-}   
-
-.login-link a {
-    color: #00bcd4;
-    text-decoration: none;
-    font-weight: 500;
-}
-
-.login-link a:hover {
-    text-decoration: underline;
-}
-
-/* Responsive design */
-@media (max-width: 480px) {
-    .register-container {
-        padding: 30px 20px;
-        margin: 10px;
-    }
-    
-    .form-input {
-        font-size: 16px; 
-    }
-}
-
-/* Validation states */
-.form-input.valid {
-    border-color: #4caf50;
-}
-
-.form-input.invalid {
-    border-color: #f44336;
-}
-
 /* Default state (enabled) */
 .submit-button {
   background-color: #4CAF50; /* green */
@@ -161,7 +75,6 @@ body {
   cursor: not-allowed;
 }
 
-
 /* Error messages */
 .error-message {
   color: red;
@@ -181,6 +94,7 @@ body {
   animation: spin 1s linear infinite;
   margin-right: 6px;
 }
+
 @keyframes spin {
   0% { transform: rotate(0deg);}
   100% { transform: rotate(360deg);}

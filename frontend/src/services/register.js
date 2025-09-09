@@ -158,7 +158,7 @@ function initRegisterForm() {
         password: form.password.value,
       };
 
-        // Send POST request to backend
+      // Send POST request to backend
       const response = await fetch("https://API", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -194,7 +194,6 @@ function initRegisterForm() {
     }
   });
 }
-
 
 // Initialize
 document.addEventListener("DOMContentLoaded", initRegisterForm);
