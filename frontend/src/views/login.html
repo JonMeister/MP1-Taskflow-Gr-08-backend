@@ -1,0 +1,79 @@
+<!-- src/views/login.html -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow - Login</title>
+  <link rel="stylesheet" href="../styles/globals.css" />
+  <link rel="stylesheet" href="../styles/login.css" />
+
+  <script type="module" src="../components/footer.js"></script>
+  <script type="module" src="../services/login.js"></script>
+</head>
+<body>
+
+  <!-- Main content -->
+  <main>
+    <div class="main-container">
+      
+      <!-- Logo -->
+      <div class="logo">
+        <img src="../assets/logo.png" alt="TaskFlow Logo">
+      </div>
+
+      <h1 class="logo-name">TaskFlow</h1>
+      <p class="login-subtitle">Organiza tu vida</p>
+
+      <!-- Login form -->
+      <form id="loginForm" method="POST" novalidate>
+
+        <!-- Error region (aria-live) -->
+        <div id="errorRegion" aria-live="polite" class="error-region"></div>
+
+        <!-- Email field -->
+        <div class="form-group">
+          <input 
+            type="email" 
+            class="form-input" 
+            name="email" 
+            placeholder="Correo electrónico" 
+            required
+          >
+        </div>
+
+        <!-- Password field -->
+        <div class="form-group">
+          <input 
+            type="password" 
+            class="form-input" 
+            name="password" 
+            placeholder="Contraseña" 
+            required
+            minlength="8"
+          >
+
+        <!-- Login button -->
+        <button type="submit" class="submit-button" disabled>
+          Iniciar sesión
+        </button>
+      </form>
+
+      <!-- Login link -->
+      <div class="login-link">
+        <a href="recover_password.html" id="loginLink">¿Olvidaste tu contraseña? </a>
+        <br>
+        <div class="login-link-login">
+          No tienes una cuenta? <a href="./signup.html" id="loginLink">Crear cuenta</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <app-footer></app-footer>
+
+</body>
+</html>
