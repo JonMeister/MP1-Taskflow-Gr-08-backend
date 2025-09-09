@@ -25,7 +25,7 @@ class tasksController {
     // GET
     async getAll(req, res) {
         try {
-            res.status(201).json({status: 'getAllTasks-ok'});
+            res.status(200).json({status: 'getAllTasks-ok'});
         } catch (e) {
             res.status(500).send(e);
         }
