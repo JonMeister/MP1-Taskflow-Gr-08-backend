@@ -13,8 +13,11 @@ import {getToken} from '../services/utils';
  */
 
 // API Base URL
-const API_BASE = import.meta.env.VITE_API_URL || 
-                 (window.location.hostname === 'localhost' ? 'http://localhost:8080' : '');
+// Priority: VITE env → localhost fallback (dev) → deployed API (prod)
+const API_BASE = (import.meta.env && import.meta.env.VITE_API_URL) ||
+                 (window.location.hostname === 'localhost'
+                   ? 'http://localhost:8080'
+                   : 'https://taskflow-back-x6b9.onrender.com');
 
 /**
  * Handles API errors and shows appropriate notifications

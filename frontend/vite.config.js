@@ -6,8 +6,15 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
+        // Public views to generate as standalone HTML files
+        landing: 'src/views/landing.html',
         login: 'src/views/login.html',
-        register: 'src/views/register.html'
+        register: 'src/views/register.html',
+        dashboard: 'src/views/dashboard.html',
+        forgot: 'src/views/forgot-password.html',
+        reset: 'src/views/reset-password.html',
+        settings: 'src/views/settings.html',
+        signup: 'src/views/signup.html'
       }
     }
   },

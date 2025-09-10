@@ -3,15 +3,21 @@
  * @description none
  */
 
+// API base
+const API_BASE = (import.meta.env && import.meta.env.VITE_API_URL) ||
+                 (window.location.hostname === 'localhost'
+                   ? 'http://localhost:8080'
+                   : 'https://taskflow-back-x6b9.onrender.com');
+
 /**
  * @type {string} Endpoint create user
  */
-API_CREATE_USER = import.meta.env.VITE_API_CREATE_USER;
+const API_CREATE_USER = `${API_BASE}/users/register`;
 
 /**
  * @type {string} Endpoint login user
  */
-API_USER_LOGIN = import.meta.env.VITE_API_CREATE_USER
+const API_USER_LOGIN = `${API_BASE}/users/login`;
 
 /**
  * Register a user
