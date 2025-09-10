@@ -39,6 +39,28 @@ route.get('/', usersController.getAll );
  */
 route.post('/login', usersController.login );
 
+
+// PASSWORD RECOVERY - Send reset link
+/**
+ * @route POST /users/forgot-password
+ * @param {string} email - User email.
+ * @returns {Object} 200 - Message indicating if recovery link was sent.
+ */
+route.post('/forgot-password', usersController.forgotPassword);
+
+
+// PASSWORD RESET - Reset password with token
+/**
+ * @route POST /users/reset-password
+ * @param {string} token - Reset token.
+ * @param {string} newPassword - New password.
+ * @param {string} confirmPassword - Confirmation of new password.
+ * @returns {Object} 200 - Message confirming password reset.
+ * @returns {Error} 400 - Invalid or expired token / password validation error.
+ */
+route.post('/reset-password', usersController.resetPassword);
+
+
 // VERIFY TOKEN - Validate JWT token
 /**
  * @route GET /users/verify-token
@@ -50,8 +72,17 @@ route.get('/verify-token', verifyToken, (req, res) => {
     res.status(200).json({ valid: true, userId: req.user.id });
 });
 
-
+// READ - Get a single user by ID
+/**
+ * @route GET /users/:id
+ * @param {string} id - User ID.
+ * @returns {Object} 200 - User object if found.
+ * @returns {Error} 404 - User not found.
+ * @returns {Error} 500 - Server error.
+ */
 route.get('/:id', usersController.getOne );
+
+
 route.put('/:id', usersController.update );
 
 export default route;

@@ -117,26 +117,53 @@ class UsersDAO {
    * @function findForLogin
    * @memberof UsersDAO
    * @param {string} email - The user's email address.
-   * @param {string} password - The user's password (should be hashed before calling this method).
+   * @param {string} password - The user's plain text password.
    * @returns {Promise<Object|null>} The user document if credentials match, null otherwise.
    * 
    * @description
-   * This method performs a database query to find a user with matching email and password.
-   * Note: For security, passwords should be hashed using bcrypt before calling this method.
-   * Consider implementing proper password comparison with bcrypt.compare() instead of direct matching.
+   * This method finds a user by email and compares the provided password with the hashed password
+   * stored in the database using bcrypt.compare(). This ensures secure password verification.
    * 
    * @example
-   * const user = await usersDAO.findForLogin('user@example.com', hashedPassword);
+   * const user = await usersDAO.findForLogin('user@example.com', 'plainTextPassword');
    * if (user) {
    *   console.log('Login successful');
    * } else {
    *   console.log('Invalid credentials');
    * }
-   * 
-   * @security This method should be updated to use proper password hashing comparison.
    */
   async findForLogin(email, password) {
-    return await User.findOne({ email, password });
+    const user = await User.findOne({ email });
+    if (!user) return null;
+    
+    const isPasswordValid = await user.comparePassword(password);
+    return isPasswordValid ? user : null;
+  }
+
+  /**
+   * Finds a user by their password reset token.
+   *
+   * @async
+   * @function findByResetToken
+   * @memberof UsersDAO
+   * @param {string} token - The reset password token.
+   * @returns {Promise<Object|null>} The user document if found, otherwise `null`.
+   */
+  async findByResetToken(token) {
+      return await User.findOne({ resetPasswordToken: token });
+  }
+
+  /**
+   * Finds a user by email.
+   *
+   * @async
+   * @function findByEmail
+   * @memberof UsersDAO
+   * @param {string} email - The email to search for.
+   * @returns {Promise<Object|null>} The user document if found, otherwise `null`.
+   */
+  async findByEmail(email) {
+    return await User.findOne({ email});
   }
 
   /**
