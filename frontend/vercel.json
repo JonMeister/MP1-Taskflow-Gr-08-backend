@@ -1,21 +1,13 @@
 {
-  "version": 2,
-  "builds": [
-    { "src": "index.html", "use": "@vercel/static" },
-    { "src": "dist/**", "use": "@vercel/static" }
-  ],
-  "routes": [
-    { "src": "/", "dest": "/landing.html" },
-    { "src": "/landing", "dest": "/landing.html" },
-    { "src": "/login", "dest": "/login.html" },
-    { "src": "/register", "dest": "/register.html" },
-    { "src": "/dashboard", "dest": "/dashboard.html" },
-    { "src": "/forgot-password", "dest": "/forgot-password.html" },
-    { "src": "/reset-password", "dest": "/reset-password.html" },
-    { "src": "/settings", "dest": "/settings.html" },
-    { "src": "/signup", "dest": "/signup.html" },
-    { "src": "/(.*)", "dest": "/$1" }
+  "rewrites": [
+    { "source": "/", "destination": "/src/views/landing.html" },
+    { "source": "/landing", "destination": "/src/views/landing.html" },
+    { "source": "/login", "destination": "/src/views/login.html" },
+    { "source": "/register", "destination": "/src/views/register.html" },
+    { "source": "/dashboard", "destination": "/src/views/dashboard.html" },
+    { "source": "/forgot-password", "destination": "/src/views/forgot-password.html" },
+    { "source": "/reset-password", "destination": "/src/views/reset-password.html" },
+    { "source": "/settings", "destination": "/src/views/settings.html" },
+    { "source": "/signup", "destination": "/src/views/signup.html" }
   ]
 }
-
-
