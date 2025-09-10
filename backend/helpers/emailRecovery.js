@@ -8,15 +8,15 @@ import nodemailer from 'nodemailer';
  * @async
  * @function sendRecoveryEmail
  * @param {string} to - The recipient's email address.
- * @param {string} token - The unique reset token used to build the recovery link.
+ * @param {string} resetLink - The complete reset link with token.
  * @returns {Promise<void>} Resolves when the email has been successfully sent.
  *
  * @throws {Error} Will throw an error if sending the email fails.
  *
  * @example
- * await sendRecoveryEmail("user@example.com", "secureToken123");
+ * await sendRecoveryEmail("user@example.com", "http://localhost:5173/src/views/reset-password.html?token=abc123");
  */
-export async function sendRecoveryEmail(to, token) {
+export async function sendRecoveryEmail(to, resetLink) {
     const transporter = nodemailer.createTransport({
         service: 'gmail',
         auth: {
@@ -25,7 +25,7 @@ export async function sendRecoveryEmail(to, token) {
         }
     });
 
-    const link = `${process.env.FRONTEND_URL}/reset?token=${token}`;
+    const link = resetLink;
 
     const mailOptions = {
         from: process.env.EMAIL_USER,

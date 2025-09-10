@@ -7,9 +7,21 @@
  * - Displays success toast.
  */
 
+import {appNotifications} from '../services/notifications.js';
+
 document.addEventListener("DOMContentLoaded", () => {
   initForgotPasswordForm();
 });
+
+/**
+ * Validates email format
+ * @param {string} email
+ * @returns {boolean}
+ */
+function isValidEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
 
 /**
  * Initialize form validation and submission
@@ -46,19 +58,25 @@ function initForgotPasswordForm() {
 
     try {
       // send request to API
-      const res = await fetch("https://API", {
+      const API_BASE = import.meta.env.VITE_API_URL || 
+                       (window.location.hostname === 'localhost' ? 'http://localhost:8080' : '');
+      
+      const res = await fetch(`${API_BASE}/users/forgot-password`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: emailInput.value }),
       });
 
       if (res.ok) {
+        appNotifications.emailSent();
         showToast("Revisa tu correo para continuar");
       } else {
+        appNotifications.error("No se pudo enviar el correo. Inténtalo de nuevo.");
         showToast("No se pudo enviar el correo", true);
       }
     } catch (err) {
       console.error(err);
+      appNotifications.error("Error de conexión. Verifica tu internet e inténtalo de nuevo.");
       showToast("Error en la conexión", true);
     } finally {
       // reset button
