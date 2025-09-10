@@ -168,7 +168,12 @@ class usersController {
         user.resetPasswordExpires = Date.now() + 60 * 60 * 1000; // 1 hora
         await user.save();
 
-        const resetLink = `${process.env.FRONTEND_URL}/src/views/reset-password.html?token=${resetToken}`;
+        // Build a production-safe reset link.
+        // FRONTEND_URL must be set in backend env to your deployed frontend domain.
+        const baseUrl = (process.env.FRONTEND_URL || 'http://localhost:5173').replace(/\/$/, '');
+        // Prefer a pretty path that is rewritten by the frontend host (Vercel) to the real file
+        const resetPath = process.env.RESET_PATH || '/reset-password';
+        const resetLink = `${baseUrl}${resetPath}?token=${resetToken}`;
         await sendRecoveryEmail(email, resetLink);
 
         res.status(200).json({ message: "Si el correo existe, se enviará un enlace" });
