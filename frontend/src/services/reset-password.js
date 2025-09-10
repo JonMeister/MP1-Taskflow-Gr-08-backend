@@ -78,9 +78,9 @@ function initResetForm() {
         // Show success message in form
         showToast("¡Contraseña actualizada correctamente!");
         
-        // Redirect to login after a delay
+        // Redirect to login after a delay. Use absolute pretty route so rewrites work in production
         setTimeout(() => {
-          window.location.href = "login.html";
+          window.location.href = "/login";
         }, 2000);
       } else {
         // Show error notification
