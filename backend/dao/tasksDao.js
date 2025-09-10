@@ -31,12 +31,15 @@ class TasksDAO {
     return await newTask.save();
   }
 
-  // READ: Get all tasks
-  async getAll() {
-    return await Task.find().sort({ taskNumber: 1 }).lean();
-  }
-
-  // READ: Get all tasks by user ID
+  /**
+   * Retrieves all tasks belonging to a specific user.
+   *
+   * @async
+   * @function getAllByUser
+   * @memberof TasksDAO
+   * @param {string} userId - The ID of the user whose tasks will be retrieved.
+   * @returns {Promise<Object[]>} An array of task documents, sorted by `taskNumber`.
+   */
   async getAllByUser(userId) {
     return await Task.find({ userId }).sort({ taskNumber: 1 }).lean();
   }

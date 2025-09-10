@@ -1,5 +1,5 @@
 import {validateEmail, validatePassword} from '../services/utils.js'
-import {appNotifications} from '../services/notifications.js'
+import {showSuccess, showError} from './notifications.js'
 
 /**
  * @file reset-password.js
@@ -73,7 +73,7 @@ function initResetForm() {
 
       if (res.ok) {
         // Show success notification
-        appNotifications.passwordResetSuccess();
+        showSuccess("🔐 Contraseña actualizada exitosamente");
         
         // Show success message in form
         showToast("¡Contraseña actualizada correctamente!");
@@ -85,14 +85,14 @@ function initResetForm() {
       } else {
         // Show error notification
         const errorData = await res.json().catch(() => ({}));
-        appNotifications.passwordResetError(errorData.message || "No se pudo actualizar la contraseña");
+        showError(errorData.message || "❌ No se pudo actualizar la contraseña");
         
         invalidLink.style.display = "block";
         form.style.display = "none";
       }
     } catch (err) {
       console.error(err);
-      appNotifications.passwordResetError("Error de conexión. Verifica tu internet e inténtalo de nuevo.");
+      showError("🌐 Error de conexión. Verifica tu internet e inténtalo de nuevo.");
       showToast("Error en la conexión", true);
     }
   });

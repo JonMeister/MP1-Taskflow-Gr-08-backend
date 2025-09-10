@@ -62,11 +62,13 @@ class tasksController {
      */
     async getAll(req, res) {
         try {
-            const userId = req.user.id;
+            const userId = req.user.id; 
+            console.log("Buscando tareas para userId:", userId);
             const tasks = await tasksDAO.getAllByUser(userId);
+            console.log("Tareas encontradas:", tasks);
             res.status(200).json(tasks);
         } catch (e) {
-            res.status(500).json({ message: 'Error al obtener las tareas', error: e.message });
+            res.status(500).send(e);
         }
     }
 
