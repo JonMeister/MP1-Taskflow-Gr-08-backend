@@ -1,6 +1,7 @@
 body {
     margin: 0;
     padding: 0;
+    background-color: #EBF2FF;
 }
 
 .container { 
@@ -264,7 +265,7 @@ header {
 .add-task-btn { 
     width: 100px; 
     height: 100px; 
-    background: #6ea8fe; 
+    background: #00bcd4; 
     color: #fff; 
     border-radius: 50%; 
     display: flex; 
@@ -272,8 +273,15 @@ header {
     justify-content: center; 
     font-size: 3rem; 
     cursor: pointer; 
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08); 
+    box-shadow: 0 2px 8px rgba(0, 188, 212, 0.2); 
     border: none; 
+    transition: all 0.3s ease;
+}
+
+.add-task-btn:hover {
+    background: #00acc1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
 }
 
 .floating-btn { 
@@ -282,7 +290,7 @@ header {
     right: 32px; 
     width: 56px; 
     height: 56px; 
-    background: #4285f4; 
+    background: #00bcd4; 
     color: #fff; 
     border-radius: 50%; 
     display: flex; 
@@ -291,7 +299,14 @@ header {
     font-size: 2rem; 
     cursor: pointer; 
     border: none; 
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12); 
+    box-shadow: 0 2px 8px rgba(0, 188, 212, 0.2); 
+    transition: all 0.3s ease;
+}
+
+.floating-btn:hover {
+    background: #00acc1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
 }
 
 /** */
@@ -486,7 +501,7 @@ button:disabled {
 }
 
 .btn-primary {
-    background: #6ea8fe;
+    background: #00bcd4;
     color: white;
     border: none;
     padding: 12px 20px;
@@ -501,9 +516,9 @@ button:disabled {
 }
 
 .btn-primary:hover {
-    background: #5a91e6;
+    background: #00acc1;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(110, 168, 254, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 188, 212, 0.3);
 }
 
 .btn-secondary {
