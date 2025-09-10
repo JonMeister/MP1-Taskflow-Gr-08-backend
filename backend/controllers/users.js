@@ -191,7 +191,7 @@ class usersController {
             return res.status(400).json({ message: "Enlace inválido o caducado" });
         }
 
-        user.password = await bcrypt.hash(newPassword, 10);
+        user.password = newPassword; // El middleware del modelo se encargará del hash
         user.resetPasswordToken = null;
         user.resetPasswordExpires = null;
         await user.save();

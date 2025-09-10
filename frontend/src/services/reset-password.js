@@ -1,4 +1,5 @@
 import {validateEmail, validatePassword} from '../services/utils.js'
+import {appNotifications} from '../services/notifications.js'
 
 /**
  * @file reset-password.js
@@ -30,21 +31,24 @@ function initResetForm() {
     return;
   }
 
+  // Enable submit button initially disabled like login
+  submitButton.disabled = true;
+
   form.addEventListener("input", () => {
     let valid = true;
+
+    // Clear previous errors
+    passwordError.textContent = "";
+    confirmError.textContent = "";
 
     if (!validatePassword(passwordInput.value)) {
       passwordError.textContent = "La contraseña debe tener mínimo 8 caracteres, mayúscula, minúscula y número.";
       valid = false;
-    } else {
-      passwordError.textContent = "";
     }
 
     if (passwordInput.value !== confirmInput.value) {
       confirmError.textContent = "Las contraseñas no coinciden.";
       valid = false;
-    } else {
-      confirmError.textContent = "";
     }
 
     submitButton.disabled = !valid;
@@ -68,14 +72,27 @@ function initResetForm() {
       });
 
       if (res.ok) {
-        showToast("Contraseña actualizada con éxito");
-        setTimeout(() => (window.location.href = "login.html"), 1500);
+        // Show success notification
+        appNotifications.passwordResetSuccess();
+        
+        // Show success message in form
+        showToast("¡Contraseña actualizada correctamente!");
+        
+        // Redirect to login after a delay
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 2000);
       } else {
+        // Show error notification
+        const errorData = await res.json().catch(() => ({}));
+        appNotifications.passwordResetError(errorData.message || "No se pudo actualizar la contraseña");
+        
         invalidLink.style.display = "block";
         form.style.display = "none";
       }
     } catch (err) {
       console.error(err);
+      appNotifications.passwordResetError("Error de conexión. Verifica tu internet e inténtalo de nuevo.");
       showToast("Error en la conexión", true);
     }
   });

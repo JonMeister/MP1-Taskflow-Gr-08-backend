@@ -7,6 +7,8 @@
  * - Displays success toast.
  */
 
+import {appNotifications} from '../services/notifications.js';
+
 document.addEventListener("DOMContentLoaded", () => {
   initForgotPasswordForm();
 });
@@ -66,12 +68,15 @@ function initForgotPasswordForm() {
       });
 
       if (res.ok) {
+        appNotifications.emailSent();
         showToast("Revisa tu correo para continuar");
       } else {
+        appNotifications.error("No se pudo enviar el correo. Inténtalo de nuevo.");
         showToast("No se pudo enviar el correo", true);
       }
     } catch (err) {
       console.error(err);
+      appNotifications.error("Error de conexión. Verifica tu internet e inténtalo de nuevo.");
       showToast("Error en la conexión", true);
     } finally {
       // reset button
