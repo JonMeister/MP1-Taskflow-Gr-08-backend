@@ -118,7 +118,10 @@ async function checkSession() {
 }
 
 /**
- * Initialize login form
+ * Initialize login form interactions and submission handling.
+ * 
+ * @function initLoginForm
+ * @returns {void}
  */
 function initLoginForm() {
   // prevent access to /login if already authenticated

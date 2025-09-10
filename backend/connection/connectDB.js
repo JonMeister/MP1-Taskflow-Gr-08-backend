@@ -5,9 +5,12 @@ import mongoose from "mongoose";
 const connectDB = async () => {
   try {
     await mongoose.connect(process.env.MONGO_URI, { dbName: "toDoDB" });
-    console.log("Conectado a MongoDB Atlas con Mongoose");
+    // Ensure collection indexes match current schema definitions
+    try {
+      const { default: Task } = await import('../schemas/tasksModels.js');
+      await Task.syncIndexes();
+    } catch {}
   } catch (err) {
-    console.error("Error al conectar con MongoDB:", err);
     process.exit(1); 
   }
 };

@@ -39,7 +39,10 @@ async function loadTasks() {
 }
 
 /**
- * Renders tasks in the UI based on current view
+ * Renders tasks in the UI based on the current selected view.
+ * 
+ * @function renderTasks
+ * @returns {void}
  */
 function renderTasks() {
   const emptyState = document.getElementById('empty-state');
@@ -66,7 +69,11 @@ function renderTasks() {
 }
 
 /**
- * Renders tasks in Kanban board view
+ * Renders tasks in Kanban board view.
+ * 
+ * @function renderKanbanView
+ * @param {HTMLElement} container - The DOM element where the kanban board will be rendered.
+ * @returns {void}
  */
 function renderKanbanView(container) {
   // Group tasks by status
@@ -108,7 +115,11 @@ function renderKanbanView(container) {
 }
 
 /**
- * Renders tasks in list view (ordered by date)
+ * Renders tasks in list view ordered by due date.
+ * 
+ * @function renderListView
+ * @param {HTMLElement} container - The DOM element where the list view will be rendered.
+ * @returns {void}
  */
 function renderListView(container) {
   // Sort tasks by due date (ascending)
@@ -131,7 +142,16 @@ function renderListView(container) {
 }
 
 /**
- * Creates a task card for Kanban view
+ * Creates a task card element for Kanban view.
+ * 
+ * @function createTaskCard
+ * @param {Object} task - Task data object.
+ * @param {string} task._id - Task id.
+ * @param {string} task.titulo - Title.
+ * @param {string} [task.descripcion] - Description.
+ * @param {string} task.prioridad - Priority.
+ * @param {string} [task.fechaLimite] - ISO date string.
+ * @returns {HTMLDivElement} The created card element.
  */
 function createTaskCard(task) {
   const card = document.createElement('div');
@@ -172,7 +192,11 @@ function createTaskCard(task) {
 }
 
 /**
- * Creates a task row for List view
+ * Creates a task row element for List view.
+ * 
+ * @function createTaskRow
+ * @param {Object} task - Task data object.
+ * @returns {HTMLDivElement} The created row element.
  */
 function createTaskRow(task) {
   const row = document.createElement('div');
@@ -216,7 +240,10 @@ function createTaskRow(task) {
 }
 
 /**
- * Updates task counters in the summary cards
+ * Updates task counters in the summary cards.
+ * 
+ * @function updateTaskCounters
+ * @returns {void}
  */
 function updateTaskCounters() {
   const pendingCount = tasks.filter(task => task.estado === 'Por hacer').length;
@@ -230,7 +257,10 @@ function updateTaskCounters() {
 }
 
 /**
- * Opens the task modal for creating tasks only
+ * Opens the task modal for creating tasks.
+ * 
+ * @function openTaskModal
+ * @returns {void}
  */
 function openTaskModal() {
   const modal = document.getElementById('task-modal');
@@ -252,7 +282,10 @@ function openTaskModal() {
 }
 
 /**
- * Closes the task modal
+ * Closes the task modal and clears form state.
+ * 
+ * @function closeTaskModal
+ * @returns {void}
  */
 function closeTaskModal() {
   const modal = document.getElementById('task-modal');
@@ -269,7 +302,10 @@ function closeTaskModal() {
 // Removed populateForm function - no longer needed since we're not editing
 
 /**
- * Clears form validation errors
+ * Clears form validation errors and resets the custom datetime picker.
+ * 
+ * @function clearErrors
+ * @returns {void}
  */
 function clearErrors() {
   document.getElementById('title-error').textContent = '';
@@ -286,7 +322,10 @@ function clearErrors() {
 }
 
 /**
- * Validates the task form
+ * Validates the task form fields.
+ * 
+ * @function validateTaskForm
+ * @returns {boolean} True if the form is valid, otherwise false.
  */
 function validateTaskForm() {
   const title = document.getElementById('task-title').value.trim();
@@ -323,7 +362,12 @@ function validateTaskForm() {
 }
 
 /**
- * Handles task form submission
+ * Handles task form submission.
+ * 
+ * @async
+ * @function handleTaskSubmit
+ * @param {SubmitEvent} e - Form submit event.
+ * @returns {Promise<void>}
  */
 async function handleTaskSubmit(e) {
   e.preventDefault();
@@ -364,7 +408,10 @@ async function handleTaskSubmit(e) {
 // Removed edit and delete functionality - only creating tasks is allowed
 
 /**
- * Sets up custom datetime picker functionality
+ * Sets up custom datetime picker functionality for the task form.
+ * 
+ * @function setupCustomDateTimePicker
+ * @returns {void}
  */
 function setupCustomDateTimePicker() {
   const displayInput = document.getElementById('task-due-date-display');
@@ -455,7 +502,11 @@ function setupCustomDateTimePicker() {
 }
 
 /**
- * Formats date for display
+ * Formats a Date object into a localized display string.
+ * 
+ * @function formatDisplayDate
+ * @param {Date} date - Date to format.
+ * @returns {string} Localized date/time string.
  */
 function formatDisplayDate(date) {
   const options = {
@@ -470,7 +521,10 @@ function formatDisplayDate(date) {
 }
 
 /**
- * Sets up task modal event listeners
+ * Sets up task modal event listeners and initializes the custom datetime picker.
+ * 
+ * @function setupTaskModal
+ * @returns {void}
  */
 function setupTaskModal() {
   const modal = document.getElementById('task-modal');
@@ -506,7 +560,10 @@ function setupTaskModal() {
 }
 
 /**
- * Sets up add task button event listeners
+ * Sets up add task button event listeners for multiple entry points.
+ * 
+ * @function setupAddTaskButtons
+ * @returns {void}
  */
 function setupAddTaskButtons() {
   const addTaskMain = document.getElementById('add-task-main');
