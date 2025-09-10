@@ -36,19 +36,17 @@ class TasksDAO {
     return await Task.find().sort({ taskNumber: 1 }).lean();
   }
 
+  // READ: Get all tasks by user ID
+  async getAllByUser(userId) {
+    return await Task.find({ userId }).sort({ taskNumber: 1 }).lean();
+  }
+
   // READ: Get a single task per ID
   async getById(id) {
     return await Task.findById(id).lean();
   }
 
 
-  // UPDATE: Edit an existing task
-  async update(id, data) {
-    return await Task.findByIdAndUpdate(id, data, {
-      new: true,
-      runValidators: true, 
-    });
-  }
 }
 
 export default new TasksDAO();

@@ -14,29 +14,39 @@ class tasksController {
      */
     async create(req, res) {
         try{
-            const taskData = req.body;
+            const taskData = {
+                ...req.body,
+                userId: req.user.id
+            };
             const newTask = await tasksDAO.create(taskData);
-                res.status(201).json(newTask);
-            } catch (e) {
-                res.status(500).send(e);
-            }
+            res.status(201).json(newTask);
+        } catch (e) {
+            res.status(500).json({ message: 'Error al crear la tarea', error: e.message });
         }
+    }
 
     /**
-     * Retrieves a single task (currently returns a placeholder response).
+     * Retrieves a single task by ID.
      *
      * @async
      * @function getOne
      * @memberof tasksController
-     * @param {import('express').Request} req - Express request object.
+     * @param {import('express').Request} req - Express request object containing task ID in params.
      * @param {import('express').Response} res - Express response object used to send the result.
-     * @returns {Promise<void>} Responds with a JSON confirmation or an error message.
+     * @returns {Promise<void>} Responds with the task data or an error message.
      */
     async getOne(req, res) {
         try {
-            res.status(201).json({status: 'getOneTask-ok'});
+            const { id } = req.params;
+            const task = await tasksDAO.getById(id);
+            
+            if (!task) {
+                return res.status(404).json({ message: 'Tarea no encontrada' });
+            }
+            
+            res.status(200).json(task);
         } catch (e) {
-            res.status(500).send(e);
+            res.status(500).json({ message: 'Error al obtener la tarea', error: e.message });
         }
     }
 
@@ -52,23 +62,15 @@ class tasksController {
      */
     async getAll(req, res) {
         try {
-            res.status(200).json({status: 'getAllTasks-ok'});
+            const userId = req.user.id;
+            const tasks = await tasksDAO.getAllByUser(userId);
+            res.status(200).json(tasks);
         } catch (e) {
-            res.status(500).send(e);
+            res.status(500).json({ message: 'Error al obtener las tareas', error: e.message });
         }
     }
 
 
-    // PUT
-    async update(req, res) {
-        try {
-            const { id } = req.params;
-            const updateTasks = await tasksDAO.update(id, req.body);
-            res.status(200).json(updateTasks);
-        } catch (e) {
-            res.status(500).json({ error: e.message });
-        }
-    }
 
 }
 

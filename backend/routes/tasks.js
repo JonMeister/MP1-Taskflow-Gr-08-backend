@@ -1,6 +1,7 @@
 import express from 'express';
 const route = express.Router();
 import tasksController from '../controllers/tasks.js';
+import { verifyToken } from '../helpers/autentication.js';
 
 
 /**
@@ -22,7 +23,7 @@ import tasksController from '../controllers/tasks.js';
  * @returns {Object} 201 - The newly created task.
  * @returns {Error} 500 - Server error.
  */
-route.post('/', tasksController.create )
+route.post('/', verifyToken, tasksController.create)
 
 // READ - Get one task by ID
 /**
@@ -32,10 +33,16 @@ route.post('/', tasksController.create )
  * @returns {Error} 404 - Task not found.
  * @returns {Error} 500 - Server error.
  */
-route.get('/:id', tasksController.getOne)
+route.get('/:id', verifyToken, tasksController.getOne)
+
+// READ - Get all tasks for authenticated user
+/**
+ * @route GET /tasks
+ * @middleware verifyToken - Ensures the user is authenticated.
+ * @returns {Array} 200 - Array of task objects.
+ * @returns {Error} 500 - Server error.
+ */
+route.get('/', verifyToken, tasksController.getAll)
 
 
-route.get('/', tasksController.getAll)
-
-route.put('/:id', tasksController.update)
 export default route;
