@@ -14,10 +14,12 @@
 
 import {getToken, requireAuth} from './utils';
 import {fetchTasks, createTask} from '../api/apiTasks.js';
+import {showSuccess, showError, showGreeting} from './notifications.js';
 
 // Global state
 let tasks = [];
 let currentEditingTask = null;
+let currentView = 'list'; // 'kanban' or 'list'
 
 /** ---------------------------
  *  Task Management Functions
@@ -37,7 +39,7 @@ async function loadTasks() {
 }
 
 /**
- * Renders tasks in the UI
+ * Renders tasks in the UI based on current view
  */
 function renderTasks() {
   const emptyState = document.getElementById('empty-state');
@@ -47,50 +49,170 @@ function renderTasks() {
   if (tasks.length === 0) {
     emptyState.style.display = 'flex';
     tasksContainer.style.display = 'none';
+    return;
+  }
+
+  emptyState.style.display = 'none';
+  tasksContainer.style.display = 'block';
+  
+  // Clear existing tasks
+  tasksList.innerHTML = '';
+  
+  if (currentView === 'kanban') {
+    renderKanbanView(tasksList);
   } else {
-    emptyState.style.display = 'none';
-    tasksContainer.style.display = 'block';
-    
-    tasksList.innerHTML = tasks.map(task => createTaskHTML(task)).join('');
-    
-    // Remove click listeners from task items since we're not editing
-    // tasksList.querySelectorAll('.task-item').forEach((item, index) => {
-    //   item.addEventListener('click', () => editTask(tasks[index]));
-    // });
+    renderListView(tasksList);
   }
 }
 
 /**
- * Creates HTML for a single task
+ * Renders tasks in Kanban board view
  */
-function createTaskHTML(task) {
-  const priorityClass = task.prioridad.toLowerCase();
-  const statusClass = task.estado.toLowerCase().replace(' ', '-');
-  const dueDate = task.fechaLimite ? new Date(task.fechaLimite).toLocaleDateString() : '';
+function renderKanbanView(container) {
+  // Group tasks by status
+  const tasksByStatus = {
+    'Por hacer': tasks.filter(task => task.estado === 'Por hacer'),
+    'Haciendo': tasks.filter(task => task.estado === 'Haciendo'),
+    'Hecho': tasks.filter(task => task.estado === 'Hecho')
+  };
+
+  // Create Kanban columns
+  const kanbanBoard = document.createElement('div');
+  kanbanBoard.className = 'kanban-board';
+
+  Object.entries(tasksByStatus).forEach(([status, statusTasks]) => {
+    const column = document.createElement('div');
+    column.className = 'kanban-column';
+    
+    const header = document.createElement('div');
+    header.className = 'kanban-header';
+    header.innerHTML = `
+      <h3>${status}</h3>
+      <span class="task-count">${statusTasks.length}</span>
+    `;
+    
+    const taskContainer = document.createElement('div');
+    taskContainer.className = 'kanban-tasks';
+    
+    statusTasks.forEach(task => {
+      const taskCard = createTaskCard(task);
+      taskContainer.appendChild(taskCard);
+    });
+    
+    column.appendChild(header);
+    column.appendChild(taskContainer);
+    kanbanBoard.appendChild(column);
+  });
+
+  container.appendChild(kanbanBoard);
+}
+
+/**
+ * Renders tasks in list view (ordered by date)
+ */
+function renderListView(container) {
+  // Sort tasks by due date (ascending)
+  const sortedTasks = [...tasks].sort((a, b) => {
+    if (!a.fechaLimite && !b.fechaLimite) return 0;
+    if (!a.fechaLimite) return 1;
+    if (!b.fechaLimite) return -1;
+    return new Date(a.fechaLimite) - new Date(b.fechaLimite);
+  });
+
+  const listContainer = document.createElement('div');
+  listContainer.className = 'tasks-list-view';
+
+  sortedTasks.forEach(task => {
+    const taskRow = createTaskRow(task);
+    listContainer.appendChild(taskRow);
+  });
+
+  container.appendChild(listContainer);
+}
+
+/**
+ * Creates a task card for Kanban view
+ */
+function createTaskCard(task) {
+  const card = document.createElement('div');
+  card.className = `task-card priority-${task.prioridad.toLowerCase()}`;
+  card.dataset.taskId = task._id;
   
-  return `
-    <div class="task-item" data-task-id="${task._id}">
-      <div class="task-header">
-        <div class="task-title-section">
-          <h3 class="task-title">${task.titulo}</h3>
-          <span class="task-priority ${priorityClass}">${task.prioridad}</span>
-        </div>
-        <div class="task-actions">
-          <button class="task-action-btn edit-btn disabled" title="Funcionalidad próximamente">
-            ✏️
-          </button>
-          <button class="task-action-btn delete-btn disabled" title="Funcionalidad próximamente">
-            🗑️
-          </button>
-        </div>
-      </div>
-      ${task.descripcion ? `<p class="task-description">${task.descripcion}</p>` : ''}
-      <div class="task-footer">
-        <span class="task-status ${statusClass}">${task.estado}</span>
-        ${dueDate ? `<span>Vence: ${dueDate}</span>` : ''}
-      </div>
+  const formattedDate = task.fechaLimite ? 
+    new Date(task.fechaLimite).toLocaleDateString('es-ES', {
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    }) : 'Sin fecha';
+
+  card.innerHTML = `
+    <div class="task-card-header">
+      <h4 class="task-card-title">${task.titulo}</h4>
+      <span class="task-priority priority-${task.prioridad.toLowerCase()}">${task.prioridad}</span>
+    </div>
+    
+    ${task.descripcion ? `<p class="task-card-description">${task.descripcion}</p>` : ''}
+    
+    <div class="task-card-footer">
+      <span class="task-card-date">📅 ${formattedDate}</span>
+    </div>
+    
+    <div class="task-card-actions">
+      <button class="btn-icon task-action-btn">
+        ✏️
+      </button>
+      <button class="btn-icon task-action-btn">
+        🗑️
+      </button>
     </div>
   `;
+  
+  return card;
+}
+
+/**
+ * Creates a task row for List view
+ */
+function createTaskRow(task) {
+  const row = document.createElement('div');
+  row.className = `task-row priority-${task.prioridad.toLowerCase()}`;
+  row.dataset.taskId = task._id;
+  
+  const formattedDate = task.fechaLimite ? 
+    new Date(task.fechaLimite).toLocaleDateString('es-ES', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    }) : 'Sin fecha límite';
+
+  row.innerHTML = `
+    <div class="task-row-content">
+      <div class="task-row-main">
+        <h4 class="task-row-title">${task.titulo}</h4>
+        ${task.descripcion ? `<p class="task-row-description">${task.descripcion}</p>` : ''}
+      </div>
+      
+      <div class="task-row-meta">
+        <span class="task-row-date">📅 ${formattedDate}</span>
+        <span class="task-status status-${task.estado.toLowerCase().replace(' ', '-')}">${task.estado}</span>
+        <span class="task-priority priority-${task.prioridad.toLowerCase()}">${task.prioridad}</span>
+      </div>
+    </div>
+    
+    <div class="task-row-actions">
+      <button class="btn-icon task-action-btn">
+        ✏️
+      </button>
+      <button class="btn-icon task-action-btn">
+        🗑️
+      </button>
+    </div>
+  `;
+  
+  return row;
 }
 
 /**
@@ -230,8 +352,12 @@ async function handleTaskSubmit(e) {
     
     closeTaskModal();
     await loadTasks();
+    
+    // Show success notification
+    showSuccess('✅ Tarea creada exitosamente');
   } catch (error) {
     console.error('Error saving task:', error);
+    showError('❌ Error al crear la tarea');
   }
 }
 
@@ -431,40 +557,65 @@ function setupAddTaskButtons() {
  */
 function setupDashboardButtons() {
   const btns = document.querySelectorAll(".dashboard-btn");
-  btns.forEach((btn) => {
+  btns.forEach((btn, index) => {
     btn.addEventListener("click", function () {
+      // Remove active class from all buttons
       btns.forEach((b) => b.classList.remove("active"));
+      
+      // Add active class to clicked button
       this.classList.add("active");
+      
+      // Switch view based on button index
+      // First button (index 0) = List view (lines icon ≡)
+      // Second button (index 1) = Kanban view (grid icon ⚏⚏)
+      const newView = index === 0 ? 'list' : 'kanban';
+      
+      if (newView !== currentView) {
+        currentView = newView;
+        renderTasks(); // Re-render with new view
+      }
     });
   });
 }
 
 
 /**
- * Displays a personalized greeting message for the user.
+ * Shows a notification message with different types and durations
  * 
- * @function showGreetingMessage
- * @param {string} username - The user's name to display in the greeting.
+ * @function showNotification
+ * @param {string} message - The message to display
+ * @param {string} type - Type of notification: 'success', 'error', 'info', 'warning'
+ * @param {number} duration - Duration in milliseconds (default: 3000)
  * @returns {void}
  * 
- * @description
- * Shows a personalized greeting message that appears for 3 seconds and then
- * automatically fades out. The greeting element must have the ID 'greeting-message'
- * and should have corresponding CSS classes for the show/hide animation.
- * 
  * @example
- * showGreetingMessage('John');
- * // Displays: "¡Hola, John!" for 3 seconds
+ * showNotification('Tarea creada exitosamente', 'success');
+ * showNotification('Error al guardar', 'error', 5000);
  */
-function showGreetingMessage(username) {
-  const greeting = document.getElementById("greeting-message");
-  if (!greeting) return;
-  greeting.textContent = `¡Hola, ${username}!`;
-  greeting.classList.add("show");
+function showNotification(message, type = 'info', duration = 3000) {
+  // Create notification element if it doesn't exist
+  let notification = document.getElementById("app-notification");
+  if (!notification) {
+    notification = document.createElement('div');
+    notification.id = 'app-notification';
+    notification.className = 'app-notification';
+    document.body.appendChild(notification);
+  }
+
+  // Clear previous classes and add new type
+  notification.className = `app-notification ${type}`;
+  notification.textContent = message;
+  
+  // Show notification
+  notification.classList.add("show");
+  
+  // Hide after duration
   setTimeout(() => {
-    greeting.classList.remove("show");
-  }, 3000);
+    notification.classList.remove("show");
+  }, duration);
 }
+
+/* Removed showGreetingMessage function - now using showGreeting from notifications.js */
 
 /**
  * Sets up the user menu dropdown functionality.
@@ -560,8 +711,13 @@ function logout() {
   localStorage.removeItem("authToken");
   sessionStorage.removeItem("userName");
   
-  // Redirect to login
-  window.location.href = "login.html";
+  // Show logout notification
+  showSuccess('👋 Sesión cerrada exitosamente');
+  
+  // Redirect to login after a brief delay
+  setTimeout(() => {
+    window.location.href = "login.html";
+  }, 1000);
 }
 
 /**
@@ -595,7 +751,7 @@ function loadUserData() {
   if (avatarEl) avatarEl.textContent = name.charAt(0).toUpperCase();
 
   // Greeting
-  showGreetingMessage(name);
+  showGreeting(name);
 }
 
 

@@ -1,6 +1,7 @@
 body {
     margin: 0;
     padding: 0;
+    background-color: #EBF2FF;
 }
 
 .container { 
@@ -220,12 +221,42 @@ header {
     background: #fff; 
     border-radius: 12px; 
     min-height: 350px; 
-    display: flex; 
-    flex-direction: column; 
-    align-items: center; 
-    justify-content: center; 
     margin-bottom: 24px; 
     box-shadow: 0 1px 4px rgba(0,0,0,0.03); 
+    padding: 20px;
+}
+
+/* Empty state styles */
+#empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    min-height: 300px;
+    padding: 40px 20px;
+}
+
+#empty-state h2 { 
+    font-size: 2rem; 
+    font-weight: bold; 
+    color: #444; 
+    margin-bottom: 12px;
+    margin-top: 0;
+}
+
+#empty-state p { 
+    font-size: 1.2rem; 
+    color: #888; 
+    margin-bottom: 32px;
+    max-width: 400px;
+    line-height: 1.5;
+}
+
+/* Tasks container styles */
+#tasks-container {
+    width: 100%;
 }
 
 .main-content h2 { font-size: 2rem; font-weight: bold; color: #444; margin-bottom: 8px; }
@@ -234,7 +265,7 @@ header {
 .add-task-btn { 
     width: 100px; 
     height: 100px; 
-    background: #6ea8fe; 
+    background: #00bcd4; 
     color: #fff; 
     border-radius: 50%; 
     display: flex; 
@@ -242,8 +273,15 @@ header {
     justify-content: center; 
     font-size: 3rem; 
     cursor: pointer; 
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08); 
+    box-shadow: 0 2px 8px rgba(0, 188, 212, 0.2); 
     border: none; 
+    transition: all 0.3s ease;
+}
+
+.add-task-btn:hover {
+    background: #00acc1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
 }
 
 .floating-btn { 
@@ -252,7 +290,7 @@ header {
     right: 32px; 
     width: 56px; 
     height: 56px; 
-    background: #4285f4; 
+    background: #00bcd4; 
     color: #fff; 
     border-radius: 50%; 
     display: flex; 
@@ -261,7 +299,14 @@ header {
     font-size: 2rem; 
     cursor: pointer; 
     border: none; 
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12); 
+    box-shadow: 0 2px 8px rgba(0, 188, 212, 0.2); 
+    transition: all 0.3s ease;
+}
+
+.floating-btn:hover {
+    background: #00acc1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
 }
 
 /** */
@@ -378,28 +423,58 @@ header {
 /** Greeting */
 /** */
 
-.greeting-message {
-  position: absolute;
-  bottom: 100px;
-  right: 32px;
-  background: #3b82f6;
-  color: #fff;
-  padding: 0.7em 1.2em;
+/* Universal Notification System */
+.app-notification {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  padding: 16px 20px;
   border-radius: 8px;
-  font-size: 1rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   opacity: 0;
-  transform: translateY(-10px); /** join */
+  transform: translateY(20px);
   pointer-events: none;
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition: all 0.4s ease;
   z-index: 1100;
+  max-width: 350px;
+  word-wrap: break-word;
 }
 
-.greeting-message.show {
+.app-notification.show {
   opacity: 1;
-  transform: translateY(0); /** back */
+  transform: translateY(0);
   pointer-events: auto;
 }
+
+/* Notification Types */
+.app-notification.success {
+  background: #10b981;
+  color: #ffffff;
+  border-left: 4px solid #059669;
+}
+
+.app-notification.error {
+  background: #ef4444;
+  color: #ffffff;
+  border-left: 4px solid #dc2626;
+}
+
+.app-notification.warning {
+  background: #f59e0b;
+  color: #ffffff;
+  border-left: 4px solid #d97706;
+}
+
+.app-notification.info {
+  background: #3b82f6;
+  color: #ffffff;
+  border-left: 4px solid #2563eb;
+}
+
+/* Legacy greeting message (kept for compatibility) */
+/* Removed old greeting message styles - now using unified notification system */
 
 .error-message {
   min-height: 1em;
@@ -426,7 +501,7 @@ button:disabled {
 }
 
 .btn-primary {
-    background: #6ea8fe;
+    background: #00bcd4;
     color: white;
     border: none;
     padding: 12px 20px;
@@ -441,9 +516,9 @@ button:disabled {
 }
 
 .btn-primary:hover {
-    background: #5a91e6;
+    background: #00acc1;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(110, 168, 254, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 188, 212, 0.3);
 }
 
 .btn-secondary {
@@ -467,6 +542,263 @@ button:disabled {
     display: flex;
     flex-direction: column;
     gap: 12px;
+}
+
+/* Kanban Board Styles */
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 16px;
+}
+
+.kanban-column {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 400px;
+}
+
+.kanban-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.kanban-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.task-count {
+    background: #6c757d;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 20px;
+    text-align: center;
+}
+
+.kanban-tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Task Card Styles */
+.task-card {
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.task-card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.task-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.task-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    flex: 1;
+    margin-right: 8px;
+}
+
+.task-card-description {
+    font-size: 12px;
+    color: #666;
+    margin: 8px 0;
+    line-height: 1.4;
+}
+
+.task-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px solid #e9ecef;
+}
+
+.task-card-date {
+    font-size: 11px;
+    color: #666;
+}
+
+.task-card-actions {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+/* List View Styles */
+.tasks-list-view {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.task-row {
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.task-row:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-color: #6ea8fe;
+}
+
+.task-row-content {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-row-main {
+    flex: 1;
+}
+
+.task-row-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 4px 0;
+}
+
+.task-row-description {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.task-row-meta {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-left: 16px;
+}
+
+.task-row-date {
+    font-size: 13px;
+    color: #666;
+    white-space: nowrap;
+}
+
+.task-row-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: 16px;
+}
+
+/* Button styles for task actions */
+.btn-icon {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-icon:hover {
+    background: #e9ecef;
+    transform: translateY(-1px);
+}
+
+/* Priority colors for cards and rows */
+.priority-alta {
+    border-left: 4px solid #dc3545;
+}
+
+.priority-media {
+    border-left: 4px solid #ffc107;
+}
+
+.priority-baja {
+    border-left: 4px solid #28a745;
+}
+
+/* Status badges */
+.task-status {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.status-por-hacer {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.status-haciendo {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+.status-hecho {
+    background: #e8f5e8;
+    color: #2e7d32;
+}
+
+/* Priority badges */
+.task-priority {
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.task-priority.priority-alta {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.task-priority.priority-media {
+    background: #fff8e1;
+    color: #ef6c00;
+}
+
+.task-priority.priority-baja {
+    background: #e8f5e8;
+    color: #2e7d32;
 }
 
 .task-item {
@@ -867,6 +1199,63 @@ button:disabled {
     .custom-datetime-picker {
         left: -10px;
         right: -10px;
+    }
+    
+    /* Responsive Kanban */
+    .kanban-board {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .kanban-column {
+        min-height: 200px;
+    }
+    
+    /* Responsive List View */
+    .task-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .task-row-content {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .task-row-meta {
+        margin-left: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .task-row-actions {
+        margin-left: 0;
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    /* Empty state responsive */
+    #empty-state {
+        padding: 20px 15px;
+        min-height: 250px;
+    }
+    
+    #empty-state h2 {
+        font-size: 1.5rem;
+    }
+    
+    #empty-state p {
+        font-size: 1rem;
+        margin-bottom: 24px;
+    }
+    
+    .add-task-btn {
+        width: 80px;
+        height: 80px;
+        font-size: 2.5rem;
     }
 }
 
