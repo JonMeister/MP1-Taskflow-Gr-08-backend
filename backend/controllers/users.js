@@ -161,7 +161,7 @@ class usersController {
         user.resetPasswordExpires = Date.now() + 60 * 60 * 1000; // 1 hora
         await user.save();
 
-        const resetLink = `${process.env.FRONTEND_URL}/reset?token=${resetToken}`;
+        const resetLink = `${process.env.FRONTEND_URL}/src/views/reset-password.html?token=${resetToken}`;
         await sendRecoveryEmail(email, resetLink);
 
         res.status(200).json({ message: "Si el correo existe, se enviará un enlace" });
@@ -178,14 +178,12 @@ class usersController {
      * @returns {Promise<void>} Responds with a success message if the password is updated, or an error message if validation fails.
      */
     async resetPassword(req, res) {
-        const { token, newPassword, confirmPassword } = req.body;
+        const { token } = req.query;
+        const { password: newPassword } = req.body;
 
         const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
         if (!passwordRegex.test(newPassword)) {
             return res.status(400).json({ message: "La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula y un número." });
-        }
-        if (newPassword !== confirmPassword) {
-            return res.status(400).json({ message: "Las contraseñas no coinciden." });
         }
 
         const user = await usersDAO.findByResetToken(token);

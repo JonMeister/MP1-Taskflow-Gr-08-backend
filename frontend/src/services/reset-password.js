@@ -1,4 +1,4 @@
-import {isValidEmail, isValidPassword} from '../services/utils.js'
+import {validateEmail, validatePassword} from '../services/utils.js'
 
 /**
  * @file reset-password.js
@@ -33,7 +33,7 @@ function initResetForm() {
   form.addEventListener("input", () => {
     let valid = true;
 
-    if (!isValidPassword(passwordInput.value)) {
+    if (!validatePassword(passwordInput.value)) {
       passwordError.textContent = "La contraseña debe tener mínimo 8 caracteres, mayúscula, minúscula y número.";
       valid = false;
     } else {
@@ -58,7 +58,10 @@ function initResetForm() {
     submitButton.innerHTML = `<span class="spinner"></span> Guardando...`;
 
     try {
-      const res = await fetch(`https://API/reset-password?token=${token}`, {
+      const API_BASE = import.meta.env.VITE_API_URL || 
+                       (window.location.hostname === 'localhost' ? 'http://localhost:8080' : '');
+      
+      const res = await fetch(`${API_BASE}/users/reset-password?token=${token}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password: passwordInput.value }),

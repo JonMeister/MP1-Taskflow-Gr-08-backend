@@ -12,6 +12,16 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /**
+ * Validates email format
+ * @param {string} email
+ * @returns {boolean}
+ */
+function isValidEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
+/**
  * Initialize form validation and submission
  * @function initForgotPasswordForm
  */
@@ -46,7 +56,10 @@ function initForgotPasswordForm() {
 
     try {
       // send request to API
-      const res = await fetch("https://API", {
+      const API_BASE = import.meta.env.VITE_API_URL || 
+                       (window.location.hostname === 'localhost' ? 'http://localhost:8080' : '');
+      
+      const res = await fetch(`${API_BASE}/users/forgot-password`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: emailInput.value }),

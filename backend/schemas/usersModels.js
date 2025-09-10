@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import bcrypt from "bcrypt";
 
 /**
  * Mongoose schema for a User.
@@ -25,5 +26,25 @@ const userSchema = new mongoose.Schema({
     resetPasswordToken: String,
     resetPasswordExpires: Date,
 }, { timestamps: true });
+
+// Middleware para hash de contraseña antes de guardar
+userSchema.pre('save', async function(next) {
+    // Solo hashear si la contraseña ha sido modificada
+    if (!this.isModified('password')) return next();
+    
+    try {
+        // Hash de la contraseña con salt rounds de 10
+        const hashedPassword = await bcrypt.hash(this.password, 10);
+        this.password = hashedPassword;
+        next();
+    } catch (error) {
+        next(error);
+    }
+});
+
+// Método para comparar contraseñas
+userSchema.methods.comparePassword = async function(candidatePassword) {
+    return await bcrypt.compare(candidatePassword, this.password);
+};
 
 export default mongoose.model('users', userSchema)
