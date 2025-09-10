@@ -1,5 +1,13 @@
+/**
+ * @fileoverview Tasks controller for creating and retrieving tasks.
+ * @module controllers/tasks
+ */
 import tasksDAO from '../dao/tasksDao.js';
 
+/**
+ * Controller class for handling task-related HTTP operations.
+ * @class tasksController
+ */
 class tasksController {
 
     /**
@@ -12,6 +20,14 @@ class tasksController {
      * @param {import('express').Response} res - Express response object used to send the result.
      * @returns {Promise<void>} Responds with the created task in JSON format or an error message.
      */
+    /**
+     * Creates a new task for the authenticated user.
+     * @async
+     * @function create
+     * @param {import('express').Request} req
+     * @param {import('express').Response} res
+     * @returns {Promise<void>}
+     */
     async create(req, res) {
         try{
             const taskData = {
@@ -21,7 +37,13 @@ class tasksController {
             const newTask = await tasksDAO.create(taskData);
             res.status(201).json(newTask);
         } catch (e) {
-            res.status(500).json({ message: 'Error al crear la tarea', error: e.message });
+            if (e.name === 'ValidationError') {
+                return res.status(400).json({ message: 'Error al crear la tarea' });
+            }
+            if (e.code === 11000) {
+                return res.status(400).json({ message: 'Error al crear la tarea' });
+            }
+            res.status(500).json({ message: 'Error al crear la tarea' });
         }
     }
 
@@ -34,6 +56,14 @@ class tasksController {
      * @param {import('express').Request} req - Express request object containing task ID in params.
      * @param {import('express').Response} res - Express response object used to send the result.
      * @returns {Promise<void>} Responds with the task data or an error message.
+     */
+    /**
+     * Retrieves a single task by ID.
+     * @async
+     * @function getOne
+     * @param {import('express').Request} req
+     * @param {import('express').Response} res
+     * @returns {Promise<void>}
      */
     async getOne(req, res) {
         try {
@@ -60,15 +90,21 @@ class tasksController {
      * @param {import('express').Response} res - Express response object used to send the result.
      * @returns {Promise<void>} Responds with a JSON array of tasks or an error message.
      */
+    /**
+     * Retrieves all tasks belonging to the authenticated user.
+     * @async
+     * @function getAll
+     * @param {import('express').Request} req
+     * @param {import('express').Response} res
+     * @returns {Promise<void>}
+     */
     async getAll(req, res) {
         try {
-            const userId = req.user.id; 
-            console.log("Buscando tareas para userId:", userId);
+            const userId = req.user.id;
             const tasks = await tasksDAO.getAllByUser(userId);
-            console.log("Tareas encontradas:", tasks);
             res.status(200).json(tasks);
         } catch (e) {
-            res.status(500).send(e);
+            res.status(500).send('Error del servidor');
         }
     }
 

@@ -7,6 +7,10 @@ import Task from '../schemas/tasksModels.js';
  * Data Access Object (DAO) for task operations.
  * Provides methods to create tasks, retrieve all tasks by user, and retrieve a single task by ID.
  */
+/**
+ * Data access layer for Tasks collection.
+ * @class TasksDAO
+ */
 class TasksDAO {
   /**
    * Creates a new task.
@@ -44,7 +48,13 @@ class TasksDAO {
     return await Task.find({ userId }).sort({ taskNumber: 1 }).lean();
   }
 
-  // READ: Get a single task per ID
+  /**
+   * Retrieves a single task by its id.
+   * @async
+   * @function getById
+   * @param {string} id - Task id
+   * @returns {Promise<Object|null>} Task document or null
+   */
   async getById(id) {
     return await Task.findById(id).lean();
   }
