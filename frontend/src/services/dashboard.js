@@ -19,7 +19,8 @@ import {showSuccess, showError, showGreeting} from './notifications.js';
 // Global state
 let tasks = [];
 let currentEditingTask = null;
-let currentView = 'list'; // 'kanban' or 'list'
+// Determinar vista por defecto según el tamaño de pantalla
+let currentView = window.innerWidth <= 768 ? 'list' : 'kanban';
 
 /** ---------------------------
  *  Task Management Functions
@@ -614,6 +615,17 @@ function setupAddTaskButtons() {
  */
 function setupDashboardButtons() {
   const btns = document.querySelectorAll(".dashboard-btn");
+  
+  // Establecer el botón activo según la vista por defecto
+  btns.forEach((btn, index) => {
+    const viewForButton = index === 0 ? 'list' : 'kanban';
+    if (viewForButton === currentView) {
+      btn.classList.add("active");
+    } else {
+      btn.classList.remove("active");
+    }
+  });
+  
   btns.forEach((btn, index) => {
     btn.addEventListener("click", function () {
       // Remove active class from all buttons
@@ -854,6 +866,16 @@ async function initDashboard() {
     console.error('Error during dashboard initialization:', error);
   }
 }
+
+// Manejar cambios de tamaño de ventana para ajustar vista por defecto
+window.addEventListener('resize', () => {
+  const newDefaultView = window.innerWidth <= 768 ? 'list' : 'kanban';
+  if (newDefaultView !== currentView) {
+    currentView = newDefaultView;
+    setupDashboardButtons(); // Actualizar botones activos
+    renderTasks(); // Re-renderizar con nueva vista
+  }
+});
 
 // Run init after DOM is ready
 document.addEventListener("DOMContentLoaded", initDashboard);
