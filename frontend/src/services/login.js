@@ -188,9 +188,9 @@ function initLoginForm() {
       // Redirect to dashboard
       submitButton.innerHTML = "Iniciar sesión";
       setTimeout(() => {
+        const displayName = (data && (data.name || (data.user && data.user.name))) || "";
+        sessionStorage.setItem("userName", displayName);
         window.location.href = "/src/views/dashboard.html";
-        // Optional: show greeting in dashboard with user's name
-        sessionStorage.setItem("userName", data.name || "");
       }, 500);
 
     } catch (error) {
