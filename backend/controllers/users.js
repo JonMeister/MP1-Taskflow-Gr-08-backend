@@ -137,7 +137,14 @@ class usersController {
 
         const token = generateToken(userExists);
 
-        res.status(200).json({ message: "Usuario autenticado", token });
+        res.status(200).json({
+            message: "Usuario autenticado",
+            token,
+            user: {
+                name: userExists.name,   
+                email: userExists.email
+            }
+        });
     }
 
     /**

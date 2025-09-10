@@ -2,8 +2,30 @@
 
 import Task from '../schemas/tasksModels.js';
 
+
+/**
+ * Data Access Object (DAO) for task operations.
+ * Provides methods to create tasks, retrieve all tasks by user, and retrieve a single task by ID.
+ */
 class TasksDAO {
-  // CREATE: Create a new task
+  /**
+   * Creates a new task.
+   *
+   * @async
+   * @function create
+   * @memberof TasksDAO
+   * @param {Object} data - Task data to be stored in the database.
+   * @param {string} data.titulo - Task title (required).
+   * @param {string} [data.descripcion] - Optional description of the task.
+   * @param {string[]} [data.etiquetas] - Optional list of tags associated with the task.
+   * @param {Date} [data.fechaLimite] - Optional due date for the task.
+   * @param {Date} [data.recordatorio] - Optional reminder date, must be before or equal to `fechaLimite`.
+   * @param {"Alta"|"Media"|"Baja"} [data.prioridad="Media"] - Task priority (default is "Media").
+   * @param {"Por hacer"|"Pendiente"|"Hecho"} [data.estado="Por hacer"] - Task status (default is "Por hacer").
+   * @param {string} data.userId - ID of the user who owns the task (required, must reference `User`).
+   * @param {number} [data.taskNumber] - Optional unique task number, used for ordering.
+   * @returns {Promise<Object>} The newly created task document.
+   */
   async create(data) {
     const newTask = new Task(data);
     return await newTask.save();
@@ -14,19 +36,17 @@ class TasksDAO {
     return await Task.find().sort({ taskNumber: 1 }).lean();
   }
 
+  // READ: Get all tasks by user ID
+  async getAllByUser(userId) {
+    return await Task.find({ userId }).sort({ taskNumber: 1 }).lean();
+  }
+
   // READ: Get a single task per ID
   async getById(id) {
     return await Task.findById(id).lean();
   }
 
 
-  // UPDATE: Edit an existing task
-  async update(id, data) {
-    return await Task.findByIdAndUpdate(id, data, {
-      new: true,
-      runValidators: true, 
-    });
-  }
 }
 
 export default new TasksDAO();

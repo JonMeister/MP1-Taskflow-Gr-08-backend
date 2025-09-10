@@ -36,7 +36,7 @@ const taskSchema = new mongoose.Schema({
   },
   estado: { 
     type: String, 
-    enum: ["Por hacer", "Pendiente", "Hecho"], 
+    enum: ["Por hacer", "Haciendo", "Hecho"], 
     default: "Por hacer" 
   },
   userId: { 
