@@ -797,18 +797,19 @@ function logout() {
  * // Updates UI with user's name and shows greeting
  */
 function loadUserData() {
-  const name = sessionStorage.getItem("userName") || "Usuario";
+  const fullName = sessionStorage.getItem("userName") || "Usuario";
+  const firstName = fullName.trim().split(" ")[0] || fullName;
 
   // Header
   const userNameEl = document.getElementById("user-name");
-  if (userNameEl) userNameEl.textContent = name;
+  if (userNameEl) userNameEl.textContent = firstName;
 
   // Avatar
   const avatarEl = document.getElementById("menu");
-  if (avatarEl) avatarEl.textContent = name.charAt(0).toUpperCase();
+  if (avatarEl) avatarEl.textContent = firstName.charAt(0).toUpperCase();
 
   // Greeting
-  showGreeting(name);
+  showGreeting(firstName);
 }
 
 
