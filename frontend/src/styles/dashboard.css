@@ -1201,26 +1201,26 @@ button:disabled {
         right: -10px;
     }
     
-    /* Responsive Kanban - Transposición: cada estado como fila horizontal */
-    .kanban-board {
+    /* Responsive Kanban - Solo aplicar cuando está en vista kanban */
+    .view-kanban .kanban-board {
         display: flex;
         flex-direction: column;
         gap: 16px;
     }
     
-    .kanban-column {
+    .view-kanban .kanban-column {
         display: flex;
         flex-direction: column;
         min-height: auto;
         padding: 12px;
     }
     
-    .kanban-header {
+    .view-kanban .kanban-header {
         margin-bottom: 8px;
         padding-bottom: 8px;
     }
     
-    .kanban-tasks {
+    .view-kanban .kanban-tasks {
         display: flex;
         flex-direction: row;
         gap: 12px;
@@ -1229,7 +1229,7 @@ button:disabled {
         -webkit-overflow-scrolling: touch;
     }
     
-    .task-card {
+    .view-kanban .task-card {
         flex: 0 0 250px;
         scroll-snap-align: start;
     }
