@@ -14,6 +14,7 @@
 
 import {getToken, requireAuth} from './utils';
 import {fetchTasks, createTask} from '../api/apiTasks.js';
+import {showSuccess, showError, showGreeting} from './notifications.js';
 
 // Global state
 let tasks = [];
@@ -351,8 +352,12 @@ async function handleTaskSubmit(e) {
     
     closeTaskModal();
     await loadTasks();
+    
+    // Show success notification
+    showSuccess('✅ Tarea creada exitosamente');
   } catch (error) {
     console.error('Error saving task:', error);
+    showError('❌ Error al crear la tarea');
   }
 }
 
@@ -575,30 +580,42 @@ function setupDashboardButtons() {
 
 
 /**
- * Displays a personalized greeting message for the user.
+ * Shows a notification message with different types and durations
  * 
- * @function showGreetingMessage
- * @param {string} username - The user's name to display in the greeting.
+ * @function showNotification
+ * @param {string} message - The message to display
+ * @param {string} type - Type of notification: 'success', 'error', 'info', 'warning'
+ * @param {number} duration - Duration in milliseconds (default: 3000)
  * @returns {void}
  * 
- * @description
- * Shows a personalized greeting message that appears for 3 seconds and then
- * automatically fades out. The greeting element must have the ID 'greeting-message'
- * and should have corresponding CSS classes for the show/hide animation.
- * 
  * @example
- * showGreetingMessage('John');
- * // Displays: "¡Hola, John!" for 3 seconds
+ * showNotification('Tarea creada exitosamente', 'success');
+ * showNotification('Error al guardar', 'error', 5000);
  */
-function showGreetingMessage(username) {
-  const greeting = document.getElementById("greeting-message");
-  if (!greeting) return;
-  greeting.textContent = `¡Hola, ${username}!`;
-  greeting.classList.add("show");
+function showNotification(message, type = 'info', duration = 3000) {
+  // Create notification element if it doesn't exist
+  let notification = document.getElementById("app-notification");
+  if (!notification) {
+    notification = document.createElement('div');
+    notification.id = 'app-notification';
+    notification.className = 'app-notification';
+    document.body.appendChild(notification);
+  }
+
+  // Clear previous classes and add new type
+  notification.className = `app-notification ${type}`;
+  notification.textContent = message;
+  
+  // Show notification
+  notification.classList.add("show");
+  
+  // Hide after duration
   setTimeout(() => {
-    greeting.classList.remove("show");
-  }, 3000);
+    notification.classList.remove("show");
+  }, duration);
 }
+
+/* Removed showGreetingMessage function - now using showGreeting from notifications.js */
 
 /**
  * Sets up the user menu dropdown functionality.
@@ -694,8 +711,13 @@ function logout() {
   localStorage.removeItem("authToken");
   sessionStorage.removeItem("userName");
   
-  // Redirect to login
-  window.location.href = "login.html";
+  // Show logout notification
+  showSuccess('👋 Sesión cerrada exitosamente');
+  
+  // Redirect to login after a brief delay
+  setTimeout(() => {
+    window.location.href = "login.html";
+  }, 1000);
 }
 
 /**
@@ -729,7 +751,7 @@ function loadUserData() {
   if (avatarEl) avatarEl.textContent = name.charAt(0).toUpperCase();
 
   // Greeting
-  showGreetingMessage(name);
+  showGreeting(name);
 }
 
 
