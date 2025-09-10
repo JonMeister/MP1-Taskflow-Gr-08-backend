@@ -19,7 +19,7 @@ import {showSuccess, showError, showGreeting} from './notifications.js';
 // Global state
 let tasks = [];
 let currentEditingTask = null;
-// Determinar vista por defecto según el tamaño de pantalla
+// Vista por defecto según tamaño de pantalla
 let currentView = window.innerWidth <= 768 ? 'list' : 'kanban';
 
 /** ---------------------------
@@ -61,7 +61,11 @@ function renderTasks() {
   
   // Clear existing tasks
   tasksList.innerHTML = '';
-  
+
+  // Add view class to body for CSS targeting
+  document.body.className = document.body.className.replace(/view-\w+/g, '');
+  document.body.classList.add(`view-${currentView}`);
+
   if (currentView === 'kanban') {
     renderKanbanView(tasksList);
   } else {
@@ -867,15 +871,6 @@ async function initDashboard() {
   }
 }
 
-// Manejar cambios de tamaño de ventana para ajustar vista por defecto
-window.addEventListener('resize', () => {
-  const newDefaultView = window.innerWidth <= 768 ? 'list' : 'kanban';
-  if (newDefaultView !== currentView) {
-    currentView = newDefaultView;
-    setupDashboardButtons(); // Actualizar botones activos
-    renderTasks(); // Re-renderizar con nueva vista
-  }
-});
 
 // Run init after DOM is ready
 document.addEventListener("DOMContentLoaded", initDashboard);
