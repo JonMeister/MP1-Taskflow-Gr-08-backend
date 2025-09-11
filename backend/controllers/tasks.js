@@ -108,8 +108,22 @@ class tasksController {
         }
     }
 
-
-
+    async update(req, res) {
+        try {
+            const { id } = req.params;
+            const task = await tasksDAO.getById(id);
+            if (!task) {
+                return res.status(404).json({ message: 'Tarea no encontrada' });
+            }
+            if (task.userId.toString() !== req.user.id) {
+                return res.status(403).json({ message: 'No autorizado para actualizar esta tarea' });
+            }
+            const updatedTask = await tasksDAO.updateById(id, req.body);
+            res.status(200).json(updatedTask);
+        } catch (e) {
+            res.status(500).json({ message: 'Error al actualizar la tarea', error: e.message });
+        }
+    }
 }
 
 export default new tasksController();

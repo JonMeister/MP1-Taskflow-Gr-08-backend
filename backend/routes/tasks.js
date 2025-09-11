@@ -44,5 +44,7 @@ route.get('/:id', verifyToken, tasksController.getOne)
  */
 route.get('/', verifyToken, tasksController.getAll)
 
+route.put('/:id', verifyToken, tasksController.update);
+
 
 export default route;

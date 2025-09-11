@@ -59,7 +59,12 @@ class TasksDAO {
     return await Task.findById(id).lean();
   }
 
-
+  async updateById(id, data) {
+    return await Task.findByIdAndUpdate(id, data, {
+      new: true,
+      runValidators: true, 
+    });
+  }
 }
 
 export default new TasksDAO();
