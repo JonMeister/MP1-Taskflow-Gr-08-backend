@@ -82,7 +82,21 @@ route.get('/verify-token', verifyToken, (req, res) => {
  */
 route.get('/:id', usersController.getOne );
 
-
-route.put('/:id', usersController.update );
+/**
+ * PUT /:id
+ *
+ * Route to update a user by their ID.  
+ * Requires authentication via `verifyToken`.
+ *
+ * @name UpdateUser
+ * @route {PUT} /:id
+ * @middleware verifyToken - Middleware that validates the JWT token.
+ * @param {string} id - The ID of the user to update (passed as a URL parameter).
+ * @returns {Object} 200 - The updated user object.
+ * @returns {Object} 403 - Unauthorized if the user is not allowed to update this resource.
+ * @returns {Object} 404 - User not found.
+ * @returns {Object} 500 - Internal server error.
+ */
+route.put('/:id', verifyToken, usersController.update );
 
 export default route;

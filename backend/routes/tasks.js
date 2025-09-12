@@ -44,6 +44,22 @@ route.get('/:id', verifyToken, tasksController.getOne)
  */
 route.get('/', verifyToken, tasksController.getAll)
 
+
+/**
+ * PUT /:id
+ * 
+ * Route to update a task by its ID.  
+ * Requires authentication via `verifyToken`.
+ *
+ * @name UpdateTask
+ * @route {PUT} /:id
+ * @middleware verifyToken - Middleware to validate the JWT token.
+ * @param {string} id - The ID of the task to update (passed as a URL parameter).
+ * @returns {Object} 200 - The updated task object.
+ * @returns {Object} 403 - Unauthorized if the user does not own the task.
+ * @returns {Object} 404 - Task not found.
+ * @returns {Object} 500 - Internal server error.
+ */
 route.put('/:id', verifyToken, tasksController.update);
 
 

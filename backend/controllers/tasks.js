@@ -108,6 +108,21 @@ class tasksController {
         }
     }
 
+
+    /**
+     * Updates an existing task by its ID.
+     *
+     * @async
+     * @function update
+     * @param {Object} req - Express request object.
+     * @param {Object} req.params - URL parameters.
+     * @param {string} req.params.id - The ID of the task to update.
+     * @param {Object} req.body - Data sent in the request body to update the task.
+     * @param {Object} req.user - Authenticated user making the request.
+     * @param {string} req.user.id - ID of the authenticated user.
+     * @param {Object} res - Express response object.
+     * @returns {Promise<void>} Sends a JSON response with the updated task or an error message.
+     */
     async update(req, res) {
         try {
             const { id } = req.params;
