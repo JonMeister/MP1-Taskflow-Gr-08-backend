@@ -109,7 +109,36 @@ class tasksController {
     }
 
 
-
+    /**
+     * Updates an existing task by its ID.
+     *
+     * @async
+     * @function update
+     * @param {Object} req - Express request object.
+     * @param {Object} req.params - URL parameters.
+     * @param {string} req.params.id - The ID of the task to update.
+     * @param {Object} req.body - Data sent in the request body to update the task.
+     * @param {Object} req.user - Authenticated user making the request.
+     * @param {string} req.user.id - ID of the authenticated user.
+     * @param {Object} res - Express response object.
+     * @returns {Promise<void>} Sends a JSON response with the updated task or an error message.
+     */
+    async update(req, res) {
+        try {
+            const { id } = req.params;
+            const task = await tasksDAO.getById(id);
+            if (!task) {
+                return res.status(404).json({ message: 'Tarea no encontrada' });
+            }
+            if (task.userId.toString() !== req.user.id) {
+                return res.status(403).json({ message: 'No autorizado para actualizar esta tarea' });
+            }
+            const updatedTask = await tasksDAO.updateById(id, req.body);
+            res.status(200).json(updatedTask);
+        } catch (e) {
+            res.status(500).json({ message: 'Error al actualizar la tarea', error: e.message });
+        }
+    }
 }
 
 export default new tasksController();

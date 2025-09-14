@@ -211,18 +211,29 @@ class usersController {
         res.status(200).json({ message: "Contraseña actualizada" });
     }
 
-    //PUT
+    /**
+     * Updates a user by their ID.
+     *
+     * @async
+     * @function update
+     * @param {Object} req - Express request object.
+     * @param {Object} req.params - Route parameters.
+     * @param {string} req.params.id - The ID of the user to update.
+     * @param {Object} req.body - The data to update the user with.
+     * @param {Object} res - Express response object.
+     * @returns {Promise<void>} Sends a JSON response with the updated user or an error message.
+     */
     async update(req, res) {
         try {
             const { id } = req.params;
+            const user = await usersDAO.getOne(id);
+            if (!user) return res.status(404).json({ error: 'Usuario no encontrado' });
             const updateUser = await usersDAO.update(id, req.body)
             res.status(200).json(updateUser);
         } catch (e) {
             res.status(500).send(e);
         }
-    }
-
-    
+    } 
 }
 
 export default new usersController();
