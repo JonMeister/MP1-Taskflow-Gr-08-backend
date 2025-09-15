@@ -196,8 +196,32 @@ class UsersDAO {
    * });
    * console.log(updatedUser.name); // 'John Updated'
    */
-  async update(id, data) {
+  async updateById(id, data) {
     return await User.findByIdAndUpdate(id, data, { new: true });
+  }
+
+  /**
+   * Deletes a user by their ID from the database.
+   *
+   * @async
+   * @function deleteById
+   * @memberof UsersDAO
+   * @param {string} id - The MongoDB ObjectId of the user to delete.
+   * @returns {Promise<Object|null>} The deleted user document if found,
+   * or `It does not exist` if no user with the given ID exists.
+   *
+   * @throws {CastError} When the provided id is not a valid MongoDB ObjectId.
+   *
+   * @example
+   * const deletedUser = await usersDAO.deleteById('507f1f77bcf86cd799439011');
+   * if (deletedUser) {
+   *   console.log('Usuario eliminado:', deletedUser.email);
+   * } else {
+   *   console.log('Usuario no encontrado');
+   * }
+   */
+   async deleteById(id) {
+    return await User.findByIdAndDelete(id);
   }
 }
 
