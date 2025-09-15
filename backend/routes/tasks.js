@@ -62,5 +62,9 @@ route.get('/', verifyToken, tasksController.getAll)
  */
 route.put('/:id', verifyToken, tasksController.update);
 
+/**
+ * DELETE /:id
+ */
+route.delete('/:id', verifyToken, tasksController.delete)
 
 export default route;

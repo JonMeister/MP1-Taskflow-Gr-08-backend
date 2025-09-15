@@ -139,6 +139,37 @@ class tasksController {
             res.status(500).json({ message: 'Error al actualizar la tarea', error: e.message });
         }
     }
+
+    /**
+     * Deletes an existing task by its ID.
+     *
+     * @async
+     * @function delete
+     * @param {Object} req - Express request object.
+     * @param {Object} req.params - URL parameters.
+     * @param {string} req.params.id - The ID of the task to delete.
+     * @param {Object} req.user - Authenticated user making the request.
+     * @param {string} req.user.id - ID of the authenticated user.
+     * @param {Object} res - Express response object.
+     * @returns {Promise<void>} Sends a JSON response confirming deletion or an error message.
+     */
+
+    async delete(req, res) {
+        try {
+            const { id } = req.params;
+            const deletedTask = await tasksDAO.deleteById(id);
+            if (!deletedTask) {
+                    return res.status(404).json({ message: "La tarea ya no está disponible" });
+            }
+            res.status(200).json({status: 'Tarea eliminada'});
+        } catch (e) {
+            res.status(500).json({ message: "Error al eliminar tarea", error: e.message });
+        }
+    }
+
+
 }
+
+
 
 export default new tasksController();
