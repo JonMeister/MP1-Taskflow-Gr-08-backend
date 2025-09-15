@@ -63,7 +63,14 @@ route.get('/', verifyToken, tasksController.getAll)
 route.put('/:id', verifyToken, tasksController.update);
 
 /**
- * DELETE /:id
+ * DELETE - Remove a task by its ID.
+ * @route DELETE /tasks/{id}
+ * @param {string} id.path.required - The unique identifier of the task.
+ * @security BearerAuth - Requires a valid JWT token.
+ * @returns {Object} 200 - Confirmation message that the task was deleted.
+ * @returns {Error} 401 - Unauthorized, invalid or missing token.
+ * @returns {Error} 404 - Task not found.
+ * @returns {Error} 500 - Server error.
  */
 route.delete('/:id', verifyToken, tasksController.delete)
 
