@@ -232,7 +232,36 @@ class usersController {
             const updateUser = await usersDAO.updateById(id, req.body)
             res.status(200).json(updateUser);
         } catch (e) {
-            res.status(500).send(e);
+            // Handle MongoDB duplicate key error (email already exists)
+            if (e.code === 11000) {
+                return res.status(400).json({ 
+                    error: 'Email duplicado',
+                    message: 'Este correo ya está en uso' 
+                });
+            }
+            
+            // Handle MongoServerError with duplicate key
+            if (e.name === 'MongoServerError' && e.code === 11000) {
+                return res.status(400).json({ 
+                    error: 'Email duplicado',
+                    message: 'Este correo ya está en uso' 
+                });
+            }
+            
+            // Handle validation errors
+            if (e.name === 'ValidationError') {
+                return res.status(400).json({ 
+                    error: 'Datos inválidos',
+                    message: 'Por favor verifica que todos los campos estén correctos'
+                });
+            }
+            
+            // Generic server error
+            console.error('Error updating user:', e);
+            res.status(500).json({ 
+                error: 'Error del servidor',
+                message: 'Ocurrió un error interno del servidor'
+            });
         }
     } 
 

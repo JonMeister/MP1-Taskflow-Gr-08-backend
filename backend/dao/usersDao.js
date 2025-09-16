@@ -197,7 +197,10 @@ class UsersDAO {
    * console.log(updatedUser.name); // 'John Updated'
    */
   async updateById(id, data) {
-    return await User.findByIdAndUpdate(id, data, { new: true });
+    return await User.findByIdAndUpdate(id, data, { 
+      new: true,
+      runValidators: true 
+    });
   }
 
   /**
