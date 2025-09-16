@@ -99,4 +99,10 @@ route.get('/:id', usersController.getOne );
  */
 route.put('/:id', verifyToken, usersController.update );
 
+/**
+ * DELETE /:id
+ */
+
+route.delete('/:id', usersController.delete );
+
 export default route;

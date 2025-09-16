@@ -76,6 +76,21 @@ class TasksDAO {
       runValidators: true, 
     });
   }
+
+  /**
+   * Deletes a task by its ID from the database.
+   *
+   * @async
+   * @function deleteById
+   * @param {string} id - The ID of the task to delete.
+   * @returns {Promise<Object|null>} The deleted task document if found,
+   * or `not available` if no task with the given ID exists.
+   */
+  async deleteById(id) {
+    return await Task.findByIdAndDelete(id);
+  }
+
+
 }
 
 export default new TasksDAO();

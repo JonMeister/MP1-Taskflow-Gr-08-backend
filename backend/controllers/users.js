@@ -228,12 +228,39 @@ class usersController {
             const { id } = req.params;
             const user = await usersDAO.getOne(id);
             if (!user) return res.status(404).json({ error: 'Usuario no encontrado' });
-            const updateUser = await usersDAO.update(id, req.body)
+            const updateUser = await usersDAO.updateById(id, req.body)
             res.status(200).json(updateUser);
         } catch (e) {
             res.status(500).send(e);
         }
     } 
+
+     /**
+     * Deletes a user by their ID.
+     *
+     * @async
+     * @function delete
+     * @param {Object} req - Express request object.
+     * @param {Object} req.params - Route parameters.
+     * @param {string} req.params.id - The ID of the user to delete.
+     * @param {Object} res - Express response object.
+     * @returns {Promise<void>} Sends a JSON response confirming deletion or an error message.
+     */
+
+    async delete(req, res) {
+        try {
+            const { id } = req.params;
+            const deletedUser = await usersDAO.deleteById(id);
+            if (!deletedUser) {
+                return res.status(404).json({ message: "Cuenta no existe" });
+            }
+            res.status(200).json({ message: "Usuario eliminado" });
+        } catch (e) {
+            res.status(500).json({ message: "Error al eliminar usuario", error: e.message });
+        }
+    }
+
+
 }
 
 export default new usersController();
