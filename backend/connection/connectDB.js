@@ -5,9 +5,9 @@ import mongoose from "mongoose";
 const connectDB = async () => {
   try {
     await mongoose.connect(process.env.MONGO_URI, { dbName: "toDoDB" });
-    console.log("Conectado a MongoDB Atlas con Mongoose");
+    console.log("MongoDB connected :D");
   } catch (err) {
-    console.error("Error al conectar con MongoDB:", err);
+    console.error("Error connecting to MongoDB:", err.message);
     process.exit(1); 
   }
 };

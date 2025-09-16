@@ -7,6 +7,10 @@ import Task from '../schemas/tasksModels.js';
  * Data Access Object (DAO) for task operations.
  * Provides methods to create tasks, retrieve all tasks by user, and retrieve a single task by ID.
  */
+/**
+ * Data access layer for Tasks collection.
+ * @class TasksDAO
+ */
 class TasksDAO {
   /**
    * Creates a new task.
@@ -44,9 +48,46 @@ class TasksDAO {
     return await Task.find({ userId }).sort({ taskNumber: 1 }).lean();
   }
 
-  // READ: Get a single task per ID
+  /**
+   * Retrieves a single task by its id.
+   * @async
+   * @function getById
+   * @param {string} id - Task id
+   * @returns {Promise<Object|null>} Task document or null
+   */
   async getById(id) {
     return await Task.findById(id).lean();
+  }
+  
+
+  /**
+   * Updates a task by its ID in the database.
+   *
+   * @async
+   * @function updateById
+   * @param {string} id - The ID of the task to update.
+   * @param {Object} data - The fields and values to update in the task.
+   * @returns {Promise<Object|null>} The updated task document if found, 
+   * or `null` if no task with the given ID exists.
+   */
+  async updateById(id, data) {
+    return await Task.findByIdAndUpdate(id, data, {
+      new: true,
+      runValidators: true, 
+    });
+  }
+
+  /**
+   * Deletes a task by its ID from the database.
+   *
+   * @async
+   * @function deleteById
+   * @param {string} id - The ID of the task to delete.
+   * @returns {Promise<Object|null>} The deleted task document if found,
+   * or `not available` if no task with the given ID exists.
+   */
+  async deleteById(id) {
+    return await Task.findByIdAndDelete(id);
   }
 
 

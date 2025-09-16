@@ -72,17 +72,39 @@ route.get('/verify-token', verifyToken, (req, res) => {
     res.status(200).json({ valid: true, userId: req.user.id });
 });
 
-// READ - Get a single user by ID
+// READ - Get a single user 
 /**
- * @route GET /users/:id
+ * @route GET /users/me
+ * @middleware verifyToken - Ensures the user is authenticated.
  * @param {string} id - User ID.
  * @returns {Object} 200 - User object if found.
  * @returns {Error} 404 - User not found.
  * @returns {Error} 500 - Server error.
  */
-route.get('/:id', usersController.getOne );
+route.get('/me', verifyToken, usersController.getOne); 
 
+/**
+ * PUT /:id
+ *
+ * Route to update a user by their ID.  
+ * Requires authentication via `verifyToken`.
+ *
+ * @name UpdateUser
+ * @route {PUT} /:id
+ * @middleware verifyToken - Middleware that validates the JWT token.
+ * @param {string} id - The ID of the user to update (passed as a URL parameter).
+ * @returns {Object} 200 - The updated user object.
+ * @returns {Object} 403 - Unauthorized if the user is not allowed to update this resource.
+ * @returns {Object} 404 - User not found.
+ * @returns {Object} 500 - Internal server error.
+ */
+route.put('/:id', verifyToken, usersController.update );
 
-route.put('/:id', usersController.update );
+/**
+ * DELETE /:id
+ */
+
+route.delete('/:id', usersController.delete );
+
 
 export default route;
