@@ -45,4 +45,33 @@ route.get('/:id', verifyToken, tasksController.getOne)
 route.get('/', verifyToken, tasksController.getAll)
 
 
+/**
+ * PUT /:id
+ * 
+ * Route to update a task by its ID.  
+ * Requires authentication via `verifyToken`.
+ *
+ * @name UpdateTask
+ * @route {PUT} /:id
+ * @middleware verifyToken - Middleware to validate the JWT token.
+ * @param {string} id - The ID of the task to update (passed as a URL parameter).
+ * @returns {Object} 200 - The updated task object.
+ * @returns {Object} 403 - Unauthorized if the user does not own the task.
+ * @returns {Object} 404 - Task not found.
+ * @returns {Object} 500 - Internal server error.
+ */
+route.put('/:id', verifyToken, tasksController.update);
+
+/**
+ * DELETE - Remove a task by its ID.
+ * @route DELETE /tasks/{id}
+ * @param {string} id.path.required - The unique identifier of the task.
+ * @security BearerAuth - Requires a valid JWT token.
+ * @returns {Object} 200 - Confirmation message that the task was deleted.
+ * @returns {Error} 401 - Unauthorized, invalid or missing token.
+ * @returns {Error} 404 - Task not found.
+ * @returns {Error} 500 - Server error.
+ */
+route.delete('/:id', verifyToken, tasksController.delete)
+
 export default route;

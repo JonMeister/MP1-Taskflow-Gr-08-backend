@@ -58,6 +58,37 @@ class TasksDAO {
   async getById(id) {
     return await Task.findById(id).lean();
   }
+  
+
+  /**
+   * Updates a task by its ID in the database.
+   *
+   * @async
+   * @function updateById
+   * @param {string} id - The ID of the task to update.
+   * @param {Object} data - The fields and values to update in the task.
+   * @returns {Promise<Object|null>} The updated task document if found, 
+   * or `null` if no task with the given ID exists.
+   */
+  async updateById(id, data) {
+    return await Task.findByIdAndUpdate(id, data, {
+      new: true,
+      runValidators: true, 
+    });
+  }
+
+  /**
+   * Deletes a task by its ID from the database.
+   *
+   * @async
+   * @function deleteById
+   * @param {string} id - The ID of the task to delete.
+   * @returns {Promise<Object|null>} The deleted task document if found,
+   * or `not available` if no task with the given ID exists.
+   */
+  async deleteById(id) {
+    return await Task.findByIdAndDelete(id);
+  }
 
 
 }

@@ -87,7 +87,7 @@ class usersController {
      */  
     async getOne(req, res) {
         try {
-            const { id } = req.params;
+            const id = req.user.id;
             const user = await usersDAO.getOne(id);
             if (!user) return res.status(404).json({ error: 'Usuario no encontrado' });
             res.status(200).json(user);
@@ -141,6 +141,7 @@ class usersController {
             message: "Usuario autenticado",
             token,
             user: {
+                id: userExists._id,
                 name: userExists.name,   
                 email: userExists.email
             }
@@ -211,18 +212,85 @@ class usersController {
         res.status(200).json({ message: "Contraseña actualizada" });
     }
 
-    //PUT
+    /**
+     * Updates a user by their ID.
+     *
+     * @async
+     * @function update
+     * @param {Object} req - Express request object.
+     * @param {Object} req.params - Route parameters.
+     * @param {string} req.params.id - The ID of the user to update.
+     * @param {Object} req.body - The data to update the user with.
+     * @param {Object} res - Express response object.
+     * @returns {Promise<void>} Sends a JSON response with the updated user or an error message.
+     */
     async update(req, res) {
         try {
             const { id } = req.params;
-            const updateUser = await usersDAO.update(id, req.body)
+            const user = await usersDAO.getOne(id);
+            if (!user) return res.status(404).json({ error: 'Usuario no encontrado' });
+            const updateUser = await usersDAO.updateById(id, req.body)
             res.status(200).json(updateUser);
         } catch (e) {
-            res.status(500).send(e);
+            // Handle MongoDB duplicate key error (email already exists)
+            if (e.code === 11000) {
+                return res.status(400).json({ 
+                    error: 'Email duplicado',
+                    message: 'Este correo ya está en uso' 
+                });
+            }
+            
+            // Handle MongoServerError with duplicate key
+            if (e.name === 'MongoServerError' && e.code === 11000) {
+                return res.status(400).json({ 
+                    error: 'Email duplicado',
+                    message: 'Este correo ya está en uso' 
+                });
+            }
+            
+            // Handle validation errors
+            if (e.name === 'ValidationError') {
+                return res.status(400).json({ 
+                    error: 'Datos inválidos',
+                    message: 'Por favor verifica que todos los campos estén correctos'
+                });
+            }
+            
+            // Generic server error
+            console.error('Error updating user:', e);
+            res.status(500).json({ 
+                error: 'Error del servidor',
+                message: 'Ocurrió un error interno del servidor'
+            });
+        }
+    } 
+
+     /**
+     * Deletes a user by their ID.
+     *
+     * @async
+     * @function delete
+     * @param {Object} req - Express request object.
+     * @param {Object} req.params - Route parameters.
+     * @param {string} req.params.id - The ID of the user to delete.
+     * @param {Object} res - Express response object.
+     * @returns {Promise<void>} Sends a JSON response confirming deletion or an error message.
+     */
+
+    async delete(req, res) {
+        try {
+            const { id } = req.params;
+            const deletedUser = await usersDAO.deleteById(id);
+            if (!deletedUser) {
+                return res.status(404).json({ message: "Cuenta no existe" });
+            }
+            res.status(200).json({ message: "Usuario eliminado" });
+        } catch (e) {
+            res.status(500).json({ message: "Error al eliminar usuario", error: e.message });
         }
     }
 
-    
+
 }
 
 export default new usersController();

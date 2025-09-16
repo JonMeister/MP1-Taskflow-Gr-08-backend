@@ -5,12 +5,9 @@ import mongoose from "mongoose";
 const connectDB = async () => {
   try {
     await mongoose.connect(process.env.MONGO_URI, { dbName: "toDoDB" });
-    // Ensure collection indexes match current schema definitions
-    try {
-      const { default: Task } = await import('../schemas/tasksModels.js');
-      await Task.syncIndexes();
-    } catch {}
+    console.log("MongoDB connected :D");
   } catch (err) {
+    console.error("Error connecting to MongoDB:", err.message);
     process.exit(1); 
   }
 };
