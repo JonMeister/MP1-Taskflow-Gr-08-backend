@@ -27,13 +27,23 @@ const userSchema = new mongoose.Schema({
     resetPasswordExpires: Date,
 }, { timestamps: true });
 
-// Middleware para hash de contraseña antes de guardar
+/**
+ * Pre-save middleware for the User schema.
+ * 
+ * This middleware automatically hashes the password before saving the user
+ * document in the database. The hashing is performed only if the password 
+ * has been modified. It uses bcrypt with a salt round of 10.
+ *
+ * @function
+ * @param {Function} next - Callback to pass control to the next middleware.
+ * @throws {Error} Will pass an error to `next()` if hashing fails.
+ */
 userSchema.pre('save', async function(next) {
-    // Solo hashear si la contraseña ha sido modificada
+    // Only hash if the password has been modified
     if (!this.isModified('password')) return next();
     
     try {
-        // Hash de la contraseña con salt rounds de 10
+        // Hash the password with 10 salt rounds
         const hashedPassword = await bcrypt.hash(this.password, 10);
         this.password = hashedPassword;
         next();
@@ -42,7 +52,16 @@ userSchema.pre('save', async function(next) {
     }
 });
 
-// Método para comparar contraseñas
+/**
+ * Compare a plain text password with the hashed password stored in the database.
+ *
+ * @async
+ * @function comparePassword
+ * @memberof User
+ * @instance
+ * @param {string} candidatePassword - The plain text password provided by the user.
+ * @returns {Promise<boolean>} - Returns true if the passwords match, false otherwise.
+ */
 userSchema.methods.comparePassword = async function(candidatePassword) {
     return await bcrypt.compare(candidatePassword, this.password);
 };
