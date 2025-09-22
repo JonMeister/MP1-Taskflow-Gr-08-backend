@@ -72,6 +72,20 @@ route.get('/verify-token', verifyToken, (req, res) => {
     res.status(200).json({ valid: true, userId: req.user.id });
 });
 
+// CHANGE PASSWORD - Authenticated
+/**
+ * Change password for authenticated user
+ * @route POST /users/change-password
+ * @group Users
+ * @param {string} currentPassword.form.required - Current password
+ * @param {string} newPassword.form.required - New password (min 8)
+ * @returns {object} 200 - { message: 'Contraseña actualizada' }
+ * @returns {Error} 400 - Invalid payload or current password mismatch
+ * @returns {Error} 401 - Unauthorized (missing/invalid token)
+ * @returns {Error} 404 - User not found
+ */
+route.post('/change-password', verifyToken, usersController.changePassword);
+
 // READ - Get a single user 
 /**
  * @route GET /users/me
