@@ -213,6 +213,55 @@ class usersController {
     }
 
     /**
+     * Change password for authenticated user
+     *
+     * Changes the password of the currently authenticated user (JWT required).
+     * Validates the current password against the stored hash and applies
+     * a minimal policy for the new password (>= 8 chars). The hashing is
+     * handled by the User model pre-save hook.
+     *
+     * @async
+     * @function changePassword
+     * @memberof usersController
+     * @route POST /users/change-password
+     * @middleware verifyToken
+     * @param {import('express').Request} req - Express request
+     * @param {Object} req.body - Body payload
+     * @param {string} req.body.currentPassword - Current user password
+     * @param {string} req.body.newPassword - New password to set (min 8)
+     * @param {import('express').Response} res - Express response
+     * @returns {Promise<void>} 200 on success, 400/401/404 on errors
+     */
+    async changePassword(req, res) {
+        try {
+            const { currentPassword, newPassword } = req.body;
+            if (!currentPassword || !newPassword) {
+                return res.status(400).json({ message: 'Datos incompletos' });
+            }
+            const userId = req.user?.id;
+            if (!userId) return res.status(401).json({ message: 'No autorizado' });
+
+            const user = await usersDAO.getOne(userId);
+            if (!user) return res.status(404).json({ message: 'Usuario no encontrado' });
+
+            const ok = await bcrypt.compare(currentPassword, user.password);
+            if (!ok) return res.status(400).json({ message: 'Contraseña actual incorrecta' });
+
+            // Simple policy: at least 8 chars
+            if (typeof newPassword !== 'string' || newPassword.length < 8) {
+                return res.status(400).json({ message: 'La contraseña nueva debe tener mínimo 8 caracteres' });
+            }
+
+            user.password = newPassword; // hash handled by model pre-save
+            await user.save();
+            res.status(200).json({ message: 'Contraseña actualizada' });
+        } catch (e) {
+            console.error('Error changing password:', e);
+            res.status(500).json({ message: 'Error del servidor' });
+        }
+    }
+
+    /**
      * Updates a user by their ID.
      *
      * @async
