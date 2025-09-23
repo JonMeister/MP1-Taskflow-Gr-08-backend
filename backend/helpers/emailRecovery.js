@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import nodemailer from 'nodemailer';
+import { Resend } from 'resend';
 
 
 /**
@@ -17,33 +17,31 @@ import nodemailer from 'nodemailer';
  * await sendRecoveryEmail("user@example.com", "http://localhost:5173/src/views/reset-password.html?token=abc123");
  */
 export async function sendRecoveryEmail(to, resetLink) {
-    const transporter = nodemailer.createTransport({
-        host: 'smtp.gmail.com',
-        port: 587,
-        secure: false, // STARTTLS
-        requireTLS: true,
-        auth: {
-            user: process.env.EMAIL_USER,
-            pass: process.env.EMAIL_PASS
-        }
-    });
+    const resendApiKey = process.env.RESEND_API_KEY;
+    if (!resendApiKey) {
+        throw new Error('RESEND_API_KEY no está configurado');
+    }
 
+    const resend = new Resend(resendApiKey);
+    const from = process.env.RESEND_FROM || 'TaskFlow <onboarding@resend.dev>';
     const link = resetLink;
 
-    const mailOptions = {
-        from: process.env.EMAIL_USER,
+    console.log("Enviando correo (Resend) a:", to);
+
+    const { error } = await resend.emails.send({
+        from,
         to,
         subject: 'Recuperación de contraseña',
         html: `
             <h1>Recuperación de contraseña</h1>
-            <p>Haz clic en el siguiente enlace para restablecer tu contraseña:</p>
-            <a href="${link}">${link}</a>
+            <p>Para restablecer tu contraseña, haz click en este enlace:</p>
+            <p><a href="${link}">Haz click en este enlace</a></p>
             <p>Este enlace expirará en 1 hora.</p>
             <p>Si no solicitaste este cambio, puedes ignorar este correo.</p>
         `
-    };
+    });
 
-    console.log("Enviando correo a:", to);
-
-    await transporter.sendMail(mailOptions);
+    if (error) {
+        throw new Error(`Error al enviar correo con Resend: ${error.message || String(error)}`);
+    }
 }
