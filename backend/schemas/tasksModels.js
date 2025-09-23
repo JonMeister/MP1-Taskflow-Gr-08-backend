@@ -47,7 +47,15 @@ const taskSchema = new mongoose.Schema({
   taskNumber: { type: Number} 
 }, { timestamps: true });
 
-// Middleware
+/**
+ * @async
+ * @memberof User
+ * const newTask = new Task({ title: "Buy Paint", userId: "64ff2c1a9b1c3a0012345678" });
+ * await newTask.save();
+ * If this is the first task for the user, taskNumber = 1
+ * Otherwise, taskNumber = lastTask.taskNumber + 1
+ * 
+ */
 taskSchema.pre("save", async function (next) {
   if (this.isNew) {
     const lastTask = await mongoose.model("Task")

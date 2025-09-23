@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
+import Task from "./tasksModels.js";
 
 /**
  * Mongoose schema for a User.
@@ -65,5 +66,26 @@ userSchema.pre('save', async function(next) {
 userSchema.methods.comparePassword = async function(candidatePassword) {
     return await bcrypt.compare(candidatePassword, this.password);
 };
+
+
+
+/**
+ * Middleware to delete associated tasks when a user is deleted
+ * @async
+ * @memberof User
+ * @example
+ * When deleting a user:
+ * await usersDAO.deleteById("64ff2c1a9b1c3a0012345678");
+ * All tasks of this user are automatically removed from the database.
+ * 
+ */
+
+userSchema.pre("findOneAndDelete", async function(next) {
+    const user = await this.model.findOne(this.getFilter());
+    if (user) {
+        await Task.deleteMany({ userId: user._id }); 
+    }
+    next();
+});
 
 export default mongoose.model('users', userSchema)
